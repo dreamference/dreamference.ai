@@ -1,0 +1,3 @@
+# Design notice
+Studied, for ideas only: the public website of a well-known AI company: how its pages are separated (product, research, company, news, policies), the order of the home page, the general rhythm of a calm editorial layout and a large footer.
+Everything here was written fresh: no text, image, icon, logo, illustration, stylesheet, script or markup was copied. Typefaces are Source Serif 4 and Inter (SIL Open Font License 1.1, licences in site/fonts/). The palette derives from the Dreamference marks. The logo mark is our own three-dash symbol. There is no illustration style. No affiliation with that company is implied; its name appears nowhere in the site, code or commits.
