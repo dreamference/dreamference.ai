@@ -103,6 +103,7 @@ def test_mailboxes():
 
 def test_light_is_the_default():
     js = (DIST / "theme.js").read_text()
-    assert "matchMedia" not in js and 'localStorage.getItem' in js
+    assert "matchMedia" not in js and 'localStorage.getItem' in js and 's==="dark"' in js
     for f in PAGES:
-        assert '<meta name="color-scheme" content="light">' in f.read_text(), f
+        t = f.read_text()
+        assert '<meta name="color-scheme" content="light">' in t and "data-theme=" not in t and 'aria-pressed="false"' in t, f

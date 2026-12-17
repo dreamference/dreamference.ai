@@ -1,6 +1,6 @@
 (function(){var r=document.documentElement,k="df-theme",s=null;try{s=localStorage.getItem(k)}catch(e){}
-if(s==="dark")r.dataset.theme="dark";
 function meta(){var m=document.querySelector('meta[name=color-scheme]');if(m)m.content=r.dataset.theme==="dark"?"dark":"light"}
+if(s==="dark"){r.dataset.theme="dark";meta()}
 function cur(){return r.dataset.theme==="dark"?"dark":"light"}
 function sync(){var b=document.querySelector(".theme");if(b)b.setAttribute("aria-pressed",cur()==="dark")}
 document.addEventListener("DOMContentLoaded",function(){meta();sync()});
