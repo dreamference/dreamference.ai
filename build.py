@@ -71,7 +71,7 @@ def page(path, title, desc, body, depth, current=None):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="{r}favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{r}fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{r}style.css">

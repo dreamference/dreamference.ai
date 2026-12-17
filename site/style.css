@@ -7,7 +7,6 @@
   --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
   --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --s1:.5rem;--s2:1rem;--s3:1.5rem;--s4:2.5rem;--s5:4rem;--s6:7rem;--w:72rem;--r:.75rem}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#10151d;--paper-2:#171d28;--card:#171d28;--ink:#eef2f7;--ink-soft:#a9b3c1;--line:#2a3342;--accent:#ff8a5c;--night:#080b10}}
 :root[data-theme=dark]{--paper:#10151d;--paper-2:#171d28;--card:#171d28;--ink:#eef2f7;--ink-soft:#a9b3c1;--line:#2a3342;--accent:#ff8a5c;--night:#080b10}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--sans);-webkit-font-smoothing:antialiased}

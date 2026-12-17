@@ -84,7 +84,7 @@ def test_no_placeholder_markers():
 
 def test_css_has_both_themes_and_focus():
     css = (DIST / "style.css").read_text()
-    assert "prefers-color-scheme:dark" in css and "focus-visible" in css and "prefers-reduced-motion" in css
+    assert "[data-theme=dark]" in css and "prefers-color-scheme" not in css and "focus-visible" in css and "prefers-reduced-motion" in css
 
 def test_page_weight_budget():
     for f in PAGES: assert f.stat().st_size < 30_000, f
@@ -100,3 +100,9 @@ def test_candidate_paper_is_the_approved_hash_and_anonymous():
 def test_mailboxes():
     allt = "".join(f.read_text() for f in PAGES)
     assert "careers@dreamference.ai" in allt and "hello@dreamference.ai" in allt
+
+def test_light_is_the_default():
+    js = (DIST / "theme.js").read_text()
+    assert "matchMedia" not in js and 'localStorage.getItem' in js
+    for f in PAGES:
+        assert '<meta name="color-scheme" content="light">' in f.read_text(), f
