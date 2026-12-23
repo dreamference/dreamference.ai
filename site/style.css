@@ -58,6 +58,7 @@ section{padding:var(--s5) 0}.hero{padding:var(--s6) 0 var(--s5)}.hero h1{max-wid
 .btn{display:inline-block;text-decoration:none;background:var(--ink);color:var(--paper);padding:.8rem 1.4rem;border-radius:2rem;font-weight:600;font-size:.95rem}
 .btn.ghost{background:none;color:var(--ink);border:1px solid var(--ink)}
 .btn:hover{opacity:.88}
+.prev{margin-top:var(--s2);font-size:.9rem}
 .grid{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fill,minmax(17rem,1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--s3);display:flex;flex-direction:column;gap:.4rem}
 .card .meta{font-size:.82rem;color:var(--ink-soft)}.card h3{margin:0}.card p{color:var(--ink-soft);margin:0}

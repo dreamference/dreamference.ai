@@ -29,7 +29,7 @@ PAGE_FILES = [
 ENGLISH_MAIN_HASHES = {
     "index.html": "2ba9f187d7547cfefb20d6ad05667eb97eb02b64cbd49764aaee63e42511f88e",
     "ragon/index.html": "abac3ed2d643ee53305f7e5a7fa601463a14548fa9377676dabe2498875de683",
-    "research/index.html": "288a6785abd565b9a5ab5ccb41b5fe397d2ac290217e854c416a087310c20bf9",
+    "research/index.html": "0bd7629279198ae070e3170606fa5d352430531a34e89a3b167ce7fe14aaaa8b",
     "company/index.html": "a49668839fbaeb5f0084cc3b0008421173ee213f4709cb3d88db250c7560ae98",
     "news/index.html": "1c291ef743574cecfcab164ccf4bc2c37418cc4ea3713b2fe73431734fc67072",
     "careers/index.html": "58f732a2f14885486e03f74bf12afa5148fcb16d5cf0b7223ad4d8bc0a9ebf87",
@@ -221,7 +221,9 @@ def test_i18n_keys_complete_and_translated():
             assert "Dreamference, Inc." in data["home.desc"]
             assert "Ragon" in data["product.desc"]
             assert "DGX Spark" in data["product.lede"]
-            assert "128 GB" in data["research.abstract_p1"]
+            assert "27" in data["research.abstract_p1"]
+            # The paper describes a version in development; every language says which one
+            assert "1.0" in data["research.abstract_p2"]
             # Paper button and eyebrow mark the PDF as English (differs from plain "(PDF)")
             assert data["research.paper_btn"].strip() != EN_I18N["research.paper_btn"].strip()
             assert "href=\"{en_href}\"" in data["legal.english_governs_html"]
@@ -229,7 +231,7 @@ def test_i18n_keys_complete_and_translated():
 
 
 def test_one_h1_title_landmarks_lang_dir_hreflang_canonical_and_picker():
-    paper_title = "Ragon: a vendor-free coding agent on a single unified-memory workstation"
+    paper_title = "Ragon: a self-assembling AI cluster of shared-memory machines"
     for f in PAGES:
         p = parse(f)
         t = f.read_text(encoding="utf-8")
@@ -264,9 +266,11 @@ def test_one_h1_title_landmarks_lang_dir_hreflang_canonical_and_picker():
         # Page-specific invariants across all 19 translated languages
         if slug == "research/":
             assert paper_title in t, f
+            assert 'papers/ragon.pdf"' in t and 'papers/ragon-2026-10.pdf"' in t, f
             if code != "en":
                 assert f'<h3 lang="en" dir="ltr">{paper_title}</h3>' in t, f
                 assert 'papers/ragon.pdf" hreflang="en"' in t, f
+                assert 'papers/ragon-2026-10.pdf" hreflang="en"' in t, f
         if slug in ("legal/imprint/", "legal/privacy/") and code != "en":
             assert 'class="legal-note"' in t and 'hreflang="en"' in t, f
         if slug == "legal/imprint/":
@@ -357,12 +361,17 @@ def test_page_weight_budget():
     assert (DIST / "style.css").stat().st_size < 12_000
 
 
-def test_candidate_paper_is_the_approved_hash_and_anonymous():
-    sha = hashlib.sha256((DIST / "papers" / "ragon.pdf").read_bytes()).hexdigest()
-    assert sha == "8c07b5d9e3c2a0713ffe7060132bdb6a010ac61ed7a0bf074b65cc10aeefcecb"
-    raw = (DIST / "papers" / "ragon.pdf").read_bytes().lower()
-    for w in (b"klad" + b"ko", b"ideas" + b"inai", b"gmail" + b".com", b"/ho" + b"me/"):
-        assert w not in raw
+def test_papers_are_the_checked_files_and_anonymous():
+    papers = {
+        "ragon.pdf": "50679e6a990fb9fdfc252a5d2218ec1073bf4d98774af40283c3d4714864096d",
+        "ragon-2026-10.pdf": "8c07b5d9e3c2a0713ffe7060132bdb6a010ac61ed7a0bf074b65cc10aeefcecb",
+    }
+    assert {f.name for f in (DIST / "papers").iterdir()} == set(papers)
+    for name, sha in papers.items():
+        raw = (DIST / "papers" / name).read_bytes()
+        assert hashlib.sha256(raw).hexdigest() == sha, name
+        for w in (b"klad" + b"ko", b"ideas" + b"inai", b"gmail" + b".com", b"/ho" + b"me/"):
+            assert w not in raw.lower(), (name, w)
 
 
 def test_mailboxes():

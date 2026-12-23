@@ -10,8 +10,8 @@ RAGON = "https://ragon.dreamference.ai"
 REPO = "https://github.com/dreamference/ragon"
 HELLO = "hello@dreamference.ai"
 CAREERS = "careers@dreamference.ai"
-PAPER_SHA = "8c07b5d9e3c2a0713ffe7060132bdb6a010ac61ed7a0bf074b65cc10aeefcecb"
-PAPER_TITLE = "Ragon: a vendor-free coding agent on a single unified-memory workstation"
+PAPER_SHA = "50679e6a990fb9fdfc252a5d2218ec1073bf4d98774af40283c3d4714864096d"
+PAPER_TITLE = "Ragon: a self-assembling AI cluster of shared-memory machines"
 
 LANGUAGES = json.loads((ROOT / "i18n" / "languages.json").read_text(encoding="utf-8"))
 PAGE_SLUGS = [
@@ -194,6 +194,7 @@ def build_pages_for_lang(lang_info, t):
     code = lang_info["code"]
     site_depth_1 = 1 if code == "en" else 2
     paper_href = rel(site_depth_1) + "papers/ragon.pdf"
+    paper_prev_href = rel(site_depth_1) + "papers/ragon-2026-10.pdf"
     paper_h3 = (
         f"<h3>{PAPER_TITLE}</h3>"
         if code == "en"
@@ -271,7 +272,8 @@ def build_pages_for_lang(lang_info, t):
         body=hero(html.escape(t["research.eyebrow"]), html.escape(t["research.h1"]), html.escape(t["research.lede"]))
         + f'<section><div class="wrap"><h2>{html.escape(t["research.paper_h2"])}</h2><div class="split"><div><p class="eyebrow">{t["research.paper_eyebrow"]}</p>'
         + f'{paper_h3}<p>{html.escape(t["research.paper_by"])}</p>'
-        + f'<div class="btns"><a class="btn" href="{paper_href}"{paper_btn_attrs}>{html.escape(t["research.paper_btn"])}</a></div></div>'
+        + f'<div class="btns"><a class="btn" href="{paper_href}"{paper_btn_attrs}>{html.escape(t["research.paper_btn"])}</a></div>'
+        + f'<p class="prev"><a href="{paper_prev_href}"{paper_btn_attrs}>{html.escape(t["research.paper_prev"])}</a></p></div>'
         + f'<div class="prose"><h3>{html.escape(t["research.abstract_h3"])}</h3><p>{html.escape(t["research.abstract_p1"])}</p>'
         + f'<p>{html.escape(t["research.abstract_p2"])}</p></div></div></div></section>'
         + f'<section><div class="wrap"><h2>{html.escape(t["research.rbrb_h2"])}</h2><p class="lede">{t["research.rbrb_lede"]}</p>'
