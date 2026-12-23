@@ -29,7 +29,7 @@ PAGE_FILES = [
 ENGLISH_MAIN_HASHES = {
     "index.html": "2ba9f187d7547cfefb20d6ad05667eb97eb02b64cbd49764aaee63e42511f88e",
     "ragon/index.html": "abac3ed2d643ee53305f7e5a7fa601463a14548fa9377676dabe2498875de683",
-    "research/index.html": "0bd7629279198ae070e3170606fa5d352430531a34e89a3b167ce7fe14aaaa8b",
+    "research/index.html": "019006008d3aaaf230bfa06fc139e8766865f6e2c805cf8f1b1cf6700d788b82",
     "company/index.html": "a49668839fbaeb5f0084cc3b0008421173ee213f4709cb3d88db250c7560ae98",
     "news/index.html": "1c291ef743574cecfcab164ccf4bc2c37418cc4ea3713b2fe73431734fc67072",
     "careers/index.html": "58f732a2f14885486e03f74bf12afa5148fcb16d5cf0b7223ad4d8bc0a9ebf87",
@@ -363,7 +363,7 @@ def test_page_weight_budget():
 
 def test_papers_are_the_checked_files_and_anonymous():
     papers = {
-        "ragon.pdf": "50679e6a990fb9fdfc252a5d2218ec1073bf4d98774af40283c3d4714864096d",
+        "ragon.pdf": "7957bff0c902b0f523ce9cee27c3b052dc5f62719d6a742a17e82e44733cbb23",
         "ragon-2026-10.pdf": "8c07b5d9e3c2a0713ffe7060132bdb6a010ac61ed7a0bf074b65cc10aeefcecb",
     }
     assert {f.name for f in (DIST / "papers").iterdir()} == set(papers)

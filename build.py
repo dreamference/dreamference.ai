@@ -10,7 +10,7 @@ RAGON = "https://ragon.dreamference.ai"
 REPO = "https://github.com/dreamference/ragon"
 HELLO = "hello@dreamference.ai"
 CAREERS = "careers@dreamference.ai"
-PAPER_SHA = "50679e6a990fb9fdfc252a5d2218ec1073bf4d98774af40283c3d4714864096d"
+PAPER_SHA = "7957bff0c902b0f523ce9cee27c3b052dc5f62719d6a742a17e82e44733cbb23"
 PAPER_TITLE = "Ragon: a self-assembling AI cluster of shared-memory machines"
 
 LANGUAGES = json.loads((ROOT / "i18n" / "languages.json").read_text(encoding="utf-8"))

@@ -91,7 +91,7 @@
   "research.paper_btn": "Read the paper (PDF)",
   "research.paper_prev": "Previous version (October 2026, PDF)",
   "research.abstract_h3": "Abstract",
-  "research.abstract_p1": "Desk-side machines whose CPU and GPU share one memory can serve a 27-billion-parameter language model to a coding agent, but one machine saturates at a handful of parallel requests. We describe Ragon, a cluster of such machines that assembles itself: a node finds the primary machine on the local network, is paired with it, receives a certificate and the model, tests itself and joins the pool. Clients see one address.",
+  "research.abstract_p1": "Desk-side machines whose CPU and GPU share one memory can serve a 27-billion-parameter language model to a coding agent, but one machine runs only a few requests in parallel. We describe Ragon, a cluster of such machines that assembles itself: a node finds the primary machine on the local network, is paired with it, receives a certificate and the model, tests itself and joins the pool. Clients see one address.",
   "research.abstract_p2": "The primary returns each conversation to the node that holds its history, otherwise picks the least loaded node, and never gives a node more than its limit. User data, tools and files stay off the nodes, so a lost node costs recomputation, not data. The paper describes Ragon as of version 1.0, which is in development. It reports measurements on single nodes; the cluster experiments are specified but have not been run yet.",
   "research.rbrb_h2": "RBRB: Ragon builds Ragon",
   "research.rbrb_lede": "Each week we measure the share of development tokens that Ragon&rsquo;s own model generated for our work. We publish the series with its method and a target that tracks it.",
