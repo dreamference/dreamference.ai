@@ -24,7 +24,7 @@ def main_of(slug):
 @pytest.mark.parametrize("slug", PAGES)
 def test_each_paper_has_version_date_and_numbered_changes(slug):
     body = main_of(slug)
-    version = "1.4 &middot; 2026-12-24T23:50Z" if slug == "legal/support-terms" else "1.0 &middot; 2026-12-24T16:17Z"
+    version = "1.5 &middot; 2026-12-24T23:50Z" if slug == "legal/support-terms" else "1.0 &middot; 2026-12-24T16:17Z"
     assert f"Version {version}" in body
     numbers = [int(n) for n in re.findall(r"<h2>(\d+)\. ", body)]
     assert numbers == list(range(1, len(numbers) + 1))
@@ -49,10 +49,10 @@ def test_footer_of_every_language_links_the_index():
 
 def test_price_address_and_start_are_the_ruled_ones():
     terms = main_of("legal/support-terms")
-    assert "25,000 USD a year. Up to 40 nodes, billed yearly. Introductory price." in terms
+    assert "2,000 USD a month, billed yearly (24,000 USD a year). Up to 40 nodes. Introductory price." in terms
     assert "From 50,000 USD a year. Larger clusters and your own terms, agreed in writing." in terms
     assert "talk to us" in terms
-    for gone in ("per node per year", "600 USD", "1,200", "2,400", "4,800", "15,000", "Minimum"):
+    for gone in ("per node per year", "600 USD", "1,200", "2,400", "4,800", "15,000", "25,000", "Minimum"):
         assert gone not in terms, gone
     assert "Contact us" not in terms
     assert "mailto:enterprise@dreamference.ai" in terms
@@ -71,14 +71,22 @@ def test_figures_equal_the_ragon_site():
     band = json.loads((site / "i18n" / "next" / "companies" / "en.json").read_text(encoding="utf-8"))
     builder = (site / "src" / "website_builder.py").read_text(encoding="utf-8")
     # The site's strings write [[companies_price]] and the like; the builder holds the figures.
+    figures = {name: int(value) for name, value in
+               re.findall(r"^COMPANIES_(\w+?)(?:_USD)?: Final\[int\] = (\d[\d_]*)$", builder, re.M)}
+    for name, months, of in re.findall(r"^COMPANIES_(\w+?)_USD: Final\[int\] = (\d+) \* COMPANIES_(\w+?)_USD$",
+                                       builder, re.M):
+        figures[name] = int(months) * figures[of]
+
     def shown(key):
         text = band[f"companies.{key}"]
-        for name, figure in re.findall(r"^COMPANIES_(\w+?)(?:_USD)?: Final\[int\] = ([\d_]+)", builder, re.M):
-            text = text.replace(f"[[companies_{name.lower()}]]", f"{int(figure):,}")
+        for name, figure in figures.items():
+            text = text.replace(f"[[companies_{name.lower()}]]", f"{figure:,}")
         return text
 
-    assert shown("business_price") == f"{SUPPORT['business_usd_year']:,} USD a year"
-    assert shown("business_terms").startswith(f"Up to {SUPPORT['business_nodes_included']} nodes.")
+    assert shown("business_price") == f"{SUPPORT['business_usd_month']:,} USD a month"
+    assert shown("business_terms").startswith(
+        f"Billed {SUPPORT['business_billing']} ({SUPPORT['business_usd_year']:,} USD a year). "
+        f"Up to {SUPPORT['business_nodes_included']} nodes.")
     assert shown("enterprise_price") == f"From {SUPPORT['enterprise_from_usd_year']:,} USD a year"
     assert re.search(r'COMPANIES_EMAIL[^=]*= "([^"]+)"', builder).group(1) == SUPPORT["email"]
 

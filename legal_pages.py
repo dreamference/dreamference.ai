@@ -18,7 +18,8 @@ SECURITY = REPO + "/blob/main/SECURITY.md"
 PRIVACY_REF = "https://ragon.dreamference.ai/docs/reference/privacy/"
 SUPPORT = json.loads((ROOT / "data" / "support.json").read_text(encoding="utf-8"))
 MAIL = f'<a href="mailto:{SUPPORT["email"]}">{SUPPORT["email"]}</a>'
-PRICE = f'{SUPPORT["business_usd_year"]:,} USD a year'
+PRICE = (f'{SUPPORT["business_usd_month"]:,} USD a month, billed {SUPPORT["business_billing"]} '
+         f'({SUPPORT["business_usd_year"]:,} USD a year)')
 NODES = f'Up to {SUPPORT["business_nodes_included"]} nodes'
 ENTERPRISE_PRICE = f'From {SUPPORT["enterprise_from_usd_year"]:,} USD a year'
 
@@ -58,7 +59,7 @@ def support_terms():
         [
             ("Plans", table(["Plan", "Price", "What you get"], [
                 ["Community", "Free", f'The <a href="{REPO}/issues">public issue tracker</a> for questions and bug reports. No reply time is promised.'],
-                ["Business", f"{PRICE}. {NODES}, {SUPPORT['billing']}. Introductory price.",
+                ["Business", f"{PRICE}. {NODES}. Introductory price.",
                  "Support by email in business hours, a first reply within one working day, security notices by email, and long-term support once it starts with the 1.0 release."],
                 ["Enterprise", f"{ENTERPRISE_PRICE}. Larger clusters and your own terms, agreed in writing.",
                  f"Faster replies, a named engineer, and help with roll-out and company sign-in, as agreed. Available from the {start} release. Talk to us: {MAIL}."],
@@ -104,7 +105,8 @@ def support_terms():
         ], changes=[("1.1", "2026-12-24T22:09Z", "the Business price is now counted by node instead of by person. It changed before any order was taken."),
                  ("1.2", "2026-12-24T22:12Z", "the Enterprise price is now public."),
                  ("1.3", "2026-12-24T23:32Z", "the Business and Enterprise prices per node changed. They changed before any order was taken."),
-                 ("1.4", "2026-12-24T23:50Z", "the form of the price changed: one price a year, with a number of nodes for Business, instead of a price per node. It changed before any order was taken.")])
+                 ("1.4", "2026-12-24T23:50Z", "the form of the price changed: one price a year, with a number of nodes for Business, instead of a price per node. It changed before any order was taken."),
+                 ("1.5", "2026-12-24T23:50Z", "the form of the price changed: Business is stated as a price a month, billed yearly. It changed before any order was taken.")])
 
 
 def data_processing():
