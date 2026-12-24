@@ -67,8 +67,17 @@ def test_figures_equal_the_ragon_site():
     site = pathlib.Path(os.environ["RAGON_SITE_CHECKOUT"]) / "website"
     band = json.loads((site / "i18n" / "next" / "companies" / "en.json").read_text(encoding="utf-8"))
     builder = (site / "src" / "website_builder.py").read_text(encoding="utf-8")
-    assert band["companies.business_price"] == f"{SUPPORT['price_usd_per_node_year']:,} USD per node per year"
-    assert f"Minimum {SUPPORT['minimum_usd_year']:,} USD a year." in band["companies.business_terms"]
+    # The site's strings write [[companies_price]] and the like; the builder holds the figures.
+    def shown(key):
+        text = band[f"companies.{key}"]
+        for name, figure in re.findall(r"^COMPANIES_(\w+)_USD[^=]*= ([\d_]+)", builder, re.M):
+            text = text.replace(f"[[companies_{name.lower()}]]", f"{int(figure):,}")
+        return text
+
+    assert shown("business_price") == f"{SUPPORT['price_usd_per_node_year']:,} USD per node per year"
+    assert f"Minimum {SUPPORT['minimum_usd_year']:,} USD a year." in shown("business_terms")
+    assert shown("enterprise_price") == f"From {SUPPORT['enterprise_from_usd_per_node_year']:,} USD per node per year"
+    assert f"Minimum {SUPPORT['enterprise_minimum_usd_year']:,} USD a year." in shown("enterprise_terms")
     assert re.search(r'COMPANIES_EMAIL[^=]*= "([^"]+)"', builder).group(1) == SUPPORT["email"]
 
 
