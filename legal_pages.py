@@ -18,11 +18,9 @@ SECURITY = REPO + "/blob/main/SECURITY.md"
 PRIVACY_REF = "https://ragon.dreamference.ai/docs/reference/privacy/"
 SUPPORT = json.loads((ROOT / "data" / "support.json").read_text(encoding="utf-8"))
 MAIL = f'<a href="mailto:{SUPPORT["email"]}">{SUPPORT["email"]}</a>'
-PRICE = (f'{SUPPORT["price_usd_per_node_year"]:,} USD per node per year '
-         f'({SUPPORT["price_usd_per_node_year"] // 12:,} USD per node per month)')
-MINIMUM = f'{SUPPORT["minimum_usd_year"]:,} USD a year'
-ENTERPRISE_PRICE = f'From {SUPPORT["enterprise_from_usd_per_node_year"]:,} USD per node per year'
-ENTERPRISE_MINIMUM = f'{SUPPORT["enterprise_minimum_usd_year"]:,} USD a year'
+PRICE = f'{SUPPORT["business_usd_year"]:,} USD a year'
+NODES = f'Up to {SUPPORT["business_nodes_included"]} nodes'
+ENTERPRISE_PRICE = f'From {SUPPORT["enterprise_from_usd_year"]:,} USD a year'
 
 
 def p(text):
@@ -60,9 +58,9 @@ def support_terms():
         [
             ("Plans", table(["Plan", "Price", "What you get"], [
                 ["Community", "Free", f'The <a href="{REPO}/issues">public issue tracker</a> for questions and bug reports. No reply time is promised.'],
-                ["Business", f"{PRICE}, {SUPPORT['billing']}. Minimum {MINIMUM}. Introductory price.",
+                ["Business", f"{PRICE}. {NODES}, {SUPPORT['billing']}. Introductory price.",
                  "Support by email in business hours, a first reply within one working day, security notices by email, and long-term support once it starts with the 1.0 release."],
-                ["Enterprise", f"{ENTERPRISE_PRICE}. Minimum {ENTERPRISE_MINIMUM}. Terms agreed in writing.",
+                ["Enterprise", f"{ENTERPRISE_PRICE}. Larger clusters and your own terms, agreed in writing.",
                  f"Faster replies, a named engineer, and help with roll-out and company sign-in, as agreed. Available from the {start} release. Talk to us: {MAIL}."],
             ]) + ul(
                 "A node is a machine that serves the Ragon model for your installation, including a standby. Client computers and users are not counted.",
@@ -71,7 +69,7 @@ def support_terms():
             )),
             ("Term", ul(f"A term is {SUPPORT['term']}.",
                         "Your written order states the plan, the number of nodes and the start date. If the order and this page differ, the order applies.",
-                        "Nodes added during a term are billed from the next month for the rest of the term. A lower number of nodes applies from the next term.")),
+                        f"Business covers up to {SUPPORT['business_nodes_included']} nodes. For more than that, talk to us: Enterprise is for larger clusters, on terms agreed in writing.")),
             ("Hours and language", ul(
                 "Business hours are Monday to Friday, 09:00 to 17:00 UTC.",
                 "Public holidays of Portugal and of the United States are not working days.",
@@ -105,7 +103,8 @@ def support_terms():
             ("Changes to these terms", p("We publish a new version on this page with its date. A change does not reduce what you have ordered for a term that is running.")),
         ], changes=[("1.1", "2026-12-24T22:09Z", "the Business price is now counted by node instead of by person. It changed before any order was taken."),
                  ("1.2", "2026-12-24T22:12Z", "the Enterprise price is now public."),
-                 ("1.3", "2026-12-24T23:32Z", "the Business and Enterprise prices per node changed. They changed before any order was taken.")])
+                 ("1.3", "2026-12-24T23:32Z", "the Business and Enterprise prices per node changed. They changed before any order was taken."),
+                 ("1.4", "2026-12-24T23:50Z", "the form of the price changed: one price a year, with a number of nodes for Business, instead of a price per node. It changed before any order was taken.")])
 
 
 def data_processing():

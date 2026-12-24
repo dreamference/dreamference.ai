@@ -1,11 +1,10 @@
 {
   "seller": "Dreamference, Inc.",
   "email": "enterprise@dreamference.ai",
-  "price_usd_per_node_year": 600,
+  "business_usd_year": 25000,
+  "business_nodes_included": 40,
   "billing": "billed yearly",
-  "minimum_usd_year": 15000,
-  "enterprise_from_usd_per_node_year": 1200,
-  "enterprise_minimum_usd_year": 50000,
+  "enterprise_from_usd_year": 50000,
   "term": "one year",
   "available_from": "0.9.13",
   "case_retention_months": 12

@@ -24,7 +24,7 @@ def main_of(slug):
 @pytest.mark.parametrize("slug", PAGES)
 def test_each_paper_has_version_date_and_numbered_changes(slug):
     body = main_of(slug)
-    version = "1.3 &middot; 2026-12-24T23:32Z" if slug == "legal/support-terms" else "1.0 &middot; 2026-12-24T16:17Z"
+    version = "1.4 &middot; 2026-12-24T23:50Z" if slug == "legal/support-terms" else "1.0 &middot; 2026-12-24T16:17Z"
     assert f"Version {version}" in body
     numbers = [int(n) for n in re.findall(r"<h2>(\d+)\. ", body)]
     assert numbers == list(range(1, len(numbers) + 1))
@@ -49,8 +49,11 @@ def test_footer_of_every_language_links_the_index():
 
 def test_price_address_and_start_are_the_ruled_ones():
     terms = main_of("legal/support-terms")
-    assert "600 USD per node per year (50 USD per node per month), billed yearly. Minimum 15,000 USD a year. Introductory price." in terms
-    assert "From 1,200 USD per node per year. Minimum 50,000 USD a year. Terms agreed in writing." in terms
+    assert "25,000 USD a year. Up to 40 nodes, billed yearly. Introductory price." in terms
+    assert "From 50,000 USD a year. Larger clusters and your own terms, agreed in writing." in terms
+    assert "talk to us" in terms
+    for gone in ("per node per year", "600 USD", "1,200", "2,400", "4,800", "15,000", "Minimum"):
+        assert gone not in terms, gone
     assert "Contact us" not in terms
     assert "mailto:enterprise@dreamference.ai" in terms
     assert "from the 0.9.13 release" in terms
@@ -70,14 +73,13 @@ def test_figures_equal_the_ragon_site():
     # The site's strings write [[companies_price]] and the like; the builder holds the figures.
     def shown(key):
         text = band[f"companies.{key}"]
-        for name, figure in re.findall(r"^COMPANIES_(\w+)_USD[^=]*= ([\d_]+)", builder, re.M):
+        for name, figure in re.findall(r"^COMPANIES_(\w+?)(?:_USD)?: Final\[int\] = ([\d_]+)", builder, re.M):
             text = text.replace(f"[[companies_{name.lower()}]]", f"{int(figure):,}")
         return text
 
-    assert shown("business_price") == f"{SUPPORT['price_usd_per_node_year']:,} USD per node per year"
-    assert f"Minimum {SUPPORT['minimum_usd_year']:,} USD a year." in shown("business_terms")
-    assert shown("enterprise_price") == f"From {SUPPORT['enterprise_from_usd_per_node_year']:,} USD per node per year"
-    assert f"Minimum {SUPPORT['enterprise_minimum_usd_year']:,} USD a year." in shown("enterprise_terms")
+    assert shown("business_price") == f"{SUPPORT['business_usd_year']:,} USD a year"
+    assert shown("business_terms").startswith(f"Up to {SUPPORT['business_nodes_included']} nodes.")
+    assert shown("enterprise_price") == f"From {SUPPORT['enterprise_from_usd_year']:,} USD a year"
     assert re.search(r'COMPANIES_EMAIL[^=]*= "([^"]+)"', builder).group(1) == SUPPORT["email"]
 
 
