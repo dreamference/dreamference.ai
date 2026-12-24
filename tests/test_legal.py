@@ -24,7 +24,8 @@ def main_of(slug):
 @pytest.mark.parametrize("slug", PAGES)
 def test_each_paper_has_version_date_and_numbered_changes(slug):
     body = main_of(slug)
-    assert "Version 1.0 &middot; 2026-12-24T16:17Z" in body
+    version = "1.1 &middot; 2026-12-24T22:09Z" if slug == "legal/support-terms" else "1.0 &middot; 2026-12-24T16:17Z"
+    assert f"Version {version}" in body
     numbers = [int(n) for n in re.findall(r"<h2>(\d+)\. ", body)]
     assert numbers == list(range(1, len(numbers) + 1))
     assert re.search(r"<h2>\d+\. Changes</h2><ul><li>Version 1\.0, 2026-12-24T16:17Z", body)
@@ -48,9 +49,12 @@ def test_footer_of_every_language_links_the_index():
 
 def test_price_address_and_start_are_the_ruled_ones():
     terms = main_of("legal/support-terms")
-    assert "15 USD per user per month, billed yearly. Minimum 10,000 USD a year. Introductory price." in terms
+    assert "2,400 USD per node per year (200 USD per node per month), billed yearly. Minimum 15,000 USD a year. Introductory price." in terms
     assert "mailto:enterprise@dreamference.ai" in terms
     assert "from the 0.9.13 release" in terms
+    assert "A node is a machine that serves the Ragon model for your installation, including a standby." in terms
+    assert "the number of nodes and the start date" in terms
+    assert "per user" not in terms and "10,000" not in terms and "15 USD" not in terms
     for slug in PAGES:
         for address in re.findall(r"mailto:([^\"]+)", main_of(slug)):
             assert address == SUPPORT["email"], slug
@@ -61,7 +65,7 @@ def test_figures_equal_the_ragon_site():
     site = pathlib.Path(os.environ["RAGON_SITE_CHECKOUT"]) / "website"
     band = json.loads((site / "i18n" / "next" / "companies" / "en.json").read_text(encoding="utf-8"))
     builder = (site / "src" / "website_builder.py").read_text(encoding="utf-8")
-    assert band["companies.business_price"] == f"{SUPPORT['price_usd_per_user_month']} USD per user per month"
+    assert band["companies.business_price"] == f"{SUPPORT['price_usd_per_node_year']:,} USD per node per year"
     assert f"Minimum {SUPPORT['minimum_usd_year']:,} USD a year." in band["companies.business_terms"]
     assert re.search(r'COMPANIES_EMAIL[^=]*= "([^"]+)"', builder).group(1) == SUPPORT["email"]
 

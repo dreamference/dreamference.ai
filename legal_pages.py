@@ -18,7 +18,8 @@ SECURITY = REPO + "/blob/main/SECURITY.md"
 PRIVACY_REF = "https://ragon.dreamference.ai/docs/reference/privacy/"
 SUPPORT = json.loads((ROOT / "data" / "support.json").read_text(encoding="utf-8"))
 MAIL = f'<a href="mailto:{SUPPORT["email"]}">{SUPPORT["email"]}</a>'
-PRICE = f'{SUPPORT["price_usd_per_user_month"]} USD per user per month'
+PRICE = (f'{SUPPORT["price_usd_per_node_year"]:,} USD per node per year '
+         f'({SUPPORT["price_usd_per_node_year"] // 12:,} USD per node per month)')
 MINIMUM = f'{SUPPORT["minimum_usd_year"]:,} USD a year'
 
 
@@ -37,10 +38,15 @@ def table(head, rows):
             + "</tbody></table></div>")
 
 
-def document(intro, sections):
-    """Numbered sections; the changes section is always the last one."""
-    sections = sections + [("Changes", ul(f"Version {VERSION}, {DATE}: first version."))]
-    return (p(f"Version {VERSION} &middot; {DATE}") + intro
+def document(intro, sections, changes=()):
+    """Numbered sections; the changes section is always the last one.
+
+    changes: (version, date, what changed) for every version after the first, oldest first.
+    """
+    version, date = changes[-1][:2] if changes else (VERSION, DATE)
+    lines = [f"Version {VERSION}, {DATE}: first version."] + [f"Version {v}, {d}: {what}" for v, d, what in changes]
+    sections = sections + [("Changes", ul(*lines))]
+    return (p(f"Version {version} &middot; {date}") + intro
             + "".join(f"<h2>{n}. {title}</h2>{body}" for n, (title, body) in enumerate(sections, 1)))
 
 
@@ -56,12 +62,13 @@ def support_terms():
                  "Support by email in business hours, a first reply within one working day, security notices by email, and long-term support once it starts with the 1.0 release."],
                 ["Enterprise", "Contact us", "Terms agreed in writing for each customer. They can include faster replies, a named engineer, and help with roll-out and company sign-in."],
             ]) + ul(
-                "A user is a person who uses the Ragon installations that your order covers.",
+                "A node is a machine that serves the Ragon model for your installation, including a standby. Client computers and users are not counted.",
                 "The price does not include taxes.",
                 "Introductory means that the price for a later term may differ. It does not change during a term you have ordered.",
             )),
             ("Term", ul(f"A term is {SUPPORT['term']}.",
-                        "Your written order states the plan, the number of users and the start date. If the order and this page differ, the order applies.")),
+                        "Your written order states the plan, the number of nodes and the start date. If the order and this page differ, the order applies.",
+                        "Nodes added during a term are billed from the next month for the rest of the term. A lower number of nodes applies from the next term.")),
             ("Hours and language", ul(
                 "Business hours are Monday to Friday, 09:00 to 17:00 UTC.",
                 "Public holidays of Portugal and of the United States are not working days.",
@@ -93,7 +100,7 @@ def support_terms():
                 "Writing or changing your own code or systems.")),
             ("Security reports", p(f'Report a vulnerability as the <a href="{SECURITY}">security policy</a> says, not as a support request. Anyone can do this, with or without a support order.')),
             ("Changes to these terms", p("We publish a new version on this page with its date. A change does not reduce what you have ordered for a term that is running.")),
-        ])
+        ], changes=[("1.1", "2026-12-24T22:09Z", "the Business price is now counted by node instead of by person. It changed before any order was taken.")])
 
 
 def data_processing():
