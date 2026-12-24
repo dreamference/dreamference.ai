@@ -12,4 +12,4 @@ The site sets no cookies, runs no analytics and loads nothing from third parties
 
 ## Company papers
 
-`/legal/` holds the support terms, data-processing statement, licences and lifecycle pages, in English only (the binding text). Their text is in `legal_pages.py`, the ruled figures in `data/support.json`. `data/licences.json` is generated for one release: `python3 tools/gen_licences.py --ragon <ragon checkout> --assets <folder with that release's plugin mirror and engine archives>`. Set `RAGON_SITE_CHECKOUT` when running the tests to compare the price and address with the Ragon site's.
+`/legal/` holds the support terms, data-processing statement, licences and lifecycle pages, in English only (the binding text). Their text is in `legal_pages.py`, the ruled figures in `data/support.json`. `data/licences.json` is generated for one release: `python3 tools/gen_licences.py --ragon <ragon checkout> --assets <folder with that release's plugin mirror and engine archives and the model cards of the model release>`. Set `RAGON_SITE_CHECKOUT` when running the tests to compare the price and address with the Ragon site's.

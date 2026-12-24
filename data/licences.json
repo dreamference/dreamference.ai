@@ -34,7 +34,12 @@
    "url": "https://huggingface.co/Qwen/Qwen3.8-27B"
   },
   {
-   "name": "Drafter and sparse head, served beside the default model",
+   "name": "Drafter served beside the default model",
+   "licence": "Apache-2.0",
+   "url": "https://github.com/dreamference/ragon/releases/download/models-2026-11-01/LICENSE"
+  },
+  {
+   "name": "Sparse head of the drafter",
    "licence": "Apache-2.0",
    "url": "https://github.com/dreamference/ragon/releases/download/models-2026-11-01/LICENSE"
   },
@@ -56,7 +61,7 @@
    "url": "https://spdx.org/licenses/PSF-2.0.html"
   },
   {
-   "name": "Node.js 24.23.0 (with its bundled packages)",
+   "name": "Node.js 24.23.0 itself; the packages it bundles, such as npm, carry their own licences",
    "licence": "MIT",
    "url": "https://spdx.org/licenses/MIT.html"
   },

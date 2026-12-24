@@ -62,13 +62,14 @@ def main():
 
     wheel_licence = show("setup.py")
     assert 'license="AGPL-3.0-or-later"' in wheel_licence or "AGPL" in wheel_licence
+    codex = github_licence("openai/codex")[0]
     software = [
         row("Ragon (launchers, node tools, web and desktop apps)", "AGPL-3.0-or-later", blob("LICENSE")),
-        row("ragon-engine (the model server)", "AGPL-3.0",
+        row("ragon-engine (the model server)", github_licence("dreamference/ragon-engine")[0],
             f"https://github.com/dreamference/ragon-engine/blob/{engine_sha}/LICENSE"),
-        row("The agent: a modified build of OpenAI Codex CLI", "Apache-2.0",
+        row("The agent: a modified build of OpenAI Codex CLI", codex,
             f"{release}/THIRD-PARTY-LICENSE-codex-cli.txt"),
-        row("Notices of the Codex CLI (includes Ratatui, MIT)", "Apache-2.0",
+        row("Notices of the Codex CLI (includes Ratatui, MIT)", codex,
             f"{release}/THIRD-PARTY-NOTICE-codex-cli.txt"),
     ]
 
@@ -81,7 +82,7 @@ def main():
         row(f"CPython {json.loads(show('ragon-rs/desk-env/pins/cpython.json'))['version']}",
             json.loads(show("ragon-rs/desk-env/pins/cpython.json"))["license"],
             "https://spdx.org/licenses/PSF-2.0.html"),
-        row(f"Node.js {json.loads(show('ragon-rs/desk-env/pins/node.json'))['version']} (with its bundled packages)",
+        row(f"Node.js {json.loads(show('ragon-rs/desk-env/pins/node.json'))['version']} itself; the packages it bundles, such as npm, carry their own licences",
             json.loads(show("ragon-rs/desk-env/pins/node.json"))["license"],
             "https://spdx.org/licenses/MIT.html"),
     ]
@@ -136,13 +137,18 @@ def main():
     with tarfile.open(assets / "ragon-engine-macos-arm64-0.9.11.tar.gz") as t:
         mac = libraries(t.getnames())
 
+    def card_licence(name):
+        card = (assets / f"{name}.README.md").read_text(encoding="utf-8")
+        return {"apache-2.0": "Apache-2.0"}[re.search(r"^license: (\S+)$", card, re.M)[1]]
+
     model_release = f"{REPO}/releases/download/models-2026-11-01/LICENSE"
     models = [
         row("Default model: RadixArk/Qwen3.8-27B-NVFP4 (quantised Qwen3.8-27B)",
             hf_licence("RadixArk/Qwen3.8-27B-NVFP4")[0],
             "https://huggingface.co/RadixArk/Qwen3.8-27B-NVFP4/blob/main/LICENSE"),
         row("Its base model: Qwen/Qwen3.8-27B", *hf_licence("Qwen/Qwen3.8-27B")),
-        row("Drafter and sparse head, served beside the default model", "Apache-2.0", model_release),
+        row("Drafter served beside the default model", card_licence("qwen3.8-27b-dflash2-nvfp4-scalesearch"), model_release),
+        row("Sparse head of the drafter", card_licence("qwen3.8-27b-sparse-head"), model_release),
         row("Speech to text: Systran/faster-whisper-small", *hf_licence("Systran/faster-whisper-small")),
         row("Image search: google/siglip-base-patch16-224", *hf_licence("google/siglip-base-patch16-224")),
     ]
