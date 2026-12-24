@@ -1,3 +1,45 @@
 {
-  "_comment": "Texts whose English changed and whose translations still describe the earlier English text. Remove a key once a language's row is translated."
+  "_comment": "Texts whose English changed and whose translations still describe the earlier English text. Remove a key once a language's row is translated.",
+  "research.abstract_p1": [
+    "ar",
+    "bn",
+    "de",
+    "es",
+    "fr",
+    "ha",
+    "hi",
+    "id",
+    "ja",
+    "mr",
+    "pcm",
+    "pt",
+    "ru",
+    "sw",
+    "te",
+    "tr",
+    "ur",
+    "vi",
+    "zh"
+  ],
+  "research.abstract_p2": [
+    "ar",
+    "bn",
+    "de",
+    "es",
+    "fr",
+    "ha",
+    "hi",
+    "id",
+    "ja",
+    "mr",
+    "pcm",
+    "pt",
+    "ru",
+    "sw",
+    "te",
+    "tr",
+    "ur",
+    "vi",
+    "zh"
+  ]
 }
