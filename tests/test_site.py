@@ -29,7 +29,7 @@ PAGE_FILES = [
 ENGLISH_MAIN_HASHES = {
     "index.html": "2ba9f187d7547cfefb20d6ad05667eb97eb02b64cbd49764aaee63e42511f88e",
     "ragon/index.html": "abac3ed2d643ee53305f7e5a7fa601463a14548fa9377676dabe2498875de683",
-    "research/index.html": "019006008d3aaaf230bfa06fc139e8766865f6e2c805cf8f1b1cf6700d788b82",
+    "research/index.html": "e2ede023dfd3be4a0a02d3266543ee3f3329a2715a7d9bc47dc0d099f9d73ed3",
     "company/index.html": "a49668839fbaeb5f0084cc3b0008421173ee213f4709cb3d88db250c7560ae98",
     "news/index.html": "1c291ef743574cecfcab164ccf4bc2c37418cc4ea3713b2fe73431734fc67072",
     "careers/index.html": "58f732a2f14885486e03f74bf12afa5148fcb16d5cf0b7223ad4d8bc0a9ebf87",
@@ -267,6 +267,7 @@ def test_one_h1_title_landmarks_lang_dir_hreflang_canonical_and_picker():
         if slug == "research/":
             assert paper_title in t, f
             assert 'papers/ragon.pdf"' in t and 'papers/ragon-2026-10.pdf"' in t, f
+            assert 'papers/ragon-2026-12-23.pdf"' in t, f
             if code != "en":
                 assert f'<h3 lang="en" dir="ltr">{paper_title}</h3>' in t, f
                 assert 'papers/ragon.pdf" hreflang="en"' in t, f
@@ -355,6 +356,14 @@ def test_light_is_the_default():
         assert '<meta name="color-scheme" content="light">' in t and "data-theme=" not in t and 'aria-pressed="false"' in t, f
 
 
+def test_pending_translations_name_real_keys_and_languages():
+    pending = json.loads((ROOT / "i18n" / "pending.json").read_text(encoding="utf-8"))
+    codes = {l["code"] for l in LANGUAGES} - {"en"}
+    for key, langs in pending.items():
+        if key != "_comment":
+            assert key in EN_I18N and langs and set(langs) <= codes, key
+
+
 def test_page_weight_budget():
     for f in PAGES:
         assert f.stat().st_size < 30_000, f"{f}: {f.stat().st_size} bytes"
@@ -363,7 +372,8 @@ def test_page_weight_budget():
 
 def test_papers_are_the_checked_files_and_anonymous():
     papers = {
-        "ragon.pdf": "7957bff0c902b0f523ce9cee27c3b052dc5f62719d6a742a17e82e44733cbb23",
+        "ragon.pdf": "b4c3e112ad599616636275891bce12513858384833686aca095f65f1e7695409",
+        "ragon-2026-12-23.pdf": "7957bff0c902b0f523ce9cee27c3b052dc5f62719d6a742a17e82e44733cbb23",
         "ragon-2026-10.pdf": "8c07b5d9e3c2a0713ffe7060132bdb6a010ac61ed7a0bf074b65cc10aeefcecb",
     }
     assert {f.name for f in (DIST / "papers").iterdir()} == set(papers)

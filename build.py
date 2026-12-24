@@ -10,7 +10,7 @@ RAGON = "https://ragon.dreamference.ai"
 REPO = "https://github.com/dreamference/ragon"
 HELLO = "hello@dreamference.ai"
 CAREERS = "careers@dreamference.ai"
-PAPER_SHA = "7957bff0c902b0f523ce9cee27c3b052dc5f62719d6a742a17e82e44733cbb23"
+PAPER_SHA = "b4c3e112ad599616636275891bce12513858384833686aca095f65f1e7695409"
 PAPER_TITLE = "Ragon: a self-assembling AI cluster of shared-memory machines"
 
 LANGUAGES = json.loads((ROOT / "i18n" / "languages.json").read_text(encoding="utf-8"))
@@ -194,7 +194,8 @@ def build_pages_for_lang(lang_info, t):
     code = lang_info["code"]
     site_depth_1 = 1 if code == "en" else 2
     paper_href = rel(site_depth_1) + "papers/ragon.pdf"
-    paper_prev_href = rel(site_depth_1) + "papers/ragon-2026-10.pdf"
+    paper_prev_href = rel(site_depth_1) + "papers/ragon-2026-12-23.pdf"
+    paper_oct_href = rel(site_depth_1) + "papers/ragon-2026-10.pdf"
     paper_h3 = (
         f"<h3>{PAPER_TITLE}</h3>"
         if code == "en"
@@ -273,7 +274,8 @@ def build_pages_for_lang(lang_info, t):
         + f'<section><div class="wrap"><h2>{html.escape(t["research.paper_h2"])}</h2><div class="split"><div><p class="eyebrow">{t["research.paper_eyebrow"]}</p>'
         + f'{paper_h3}<p>{html.escape(t["research.paper_by"])}</p>'
         + f'<div class="btns"><a class="btn" href="{paper_href}"{paper_btn_attrs}>{html.escape(t["research.paper_btn"])}</a></div>'
-        + f'<p class="prev"><a href="{paper_prev_href}"{paper_btn_attrs}>{html.escape(t["research.paper_prev"])}</a></p></div>'
+        + f'<p class="prev"><a href="{paper_prev_href}"{paper_btn_attrs}>{html.escape(t["research.paper_prev"])}</a></p>'
+        + f'<p class="prev"><a href="{paper_oct_href}"{paper_btn_attrs}>{html.escape(t["research.paper_prev_oct"])}</a></p></div>'
         + f'<div class="prose"><h3>{html.escape(t["research.abstract_h3"])}</h3><p>{html.escape(t["research.abstract_p1"])}</p>'
         + f'<p>{html.escape(t["research.abstract_p2"])}</p></div></div></div></section>'
         + f'<section><div class="wrap"><h2>{html.escape(t["research.rbrb_h2"])}</h2><p class="lede">{t["research.rbrb_lede"]}</p>'
