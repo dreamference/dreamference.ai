@@ -24,7 +24,7 @@ def main_of(slug):
 @pytest.mark.parametrize("slug", PAGES)
 def test_each_paper_has_version_date_and_numbered_changes(slug):
     body = main_of(slug)
-    version = "1.2 &middot; 2026-12-24T22:12Z" if slug == "legal/support-terms" else "1.0 &middot; 2026-12-24T16:17Z"
+    version = "1.3 &middot; 2026-12-24T23:32Z" if slug == "legal/support-terms" else "1.0 &middot; 2026-12-24T16:17Z"
     assert f"Version {version}" in body
     numbers = [int(n) for n in re.findall(r"<h2>(\d+)\. ", body)]
     assert numbers == list(range(1, len(numbers) + 1))
@@ -49,8 +49,8 @@ def test_footer_of_every_language_links_the_index():
 
 def test_price_address_and_start_are_the_ruled_ones():
     terms = main_of("legal/support-terms")
-    assert "2,400 USD per node per year (200 USD per node per month), billed yearly. Minimum 15,000 USD a year. Introductory price." in terms
-    assert "From 4,800 USD per node per year. Minimum 50,000 USD a year. Terms agreed in writing." in terms
+    assert "600 USD per node per year (50 USD per node per month), billed yearly. Minimum 15,000 USD a year. Introductory price." in terms
+    assert "From 1,200 USD per node per year. Minimum 50,000 USD a year. Terms agreed in writing." in terms
     assert "Contact us" not in terms
     assert "mailto:enterprise@dreamference.ai" in terms
     assert "from the 0.9.13 release" in terms

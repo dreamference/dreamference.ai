@@ -104,7 +104,8 @@ def support_terms():
             ("Security reports", p(f'Report a vulnerability as the <a href="{SECURITY}">security policy</a> says, not as a support request. Anyone can do this, with or without a support order.')),
             ("Changes to these terms", p("We publish a new version on this page with its date. A change does not reduce what you have ordered for a term that is running.")),
         ], changes=[("1.1", "2026-12-24T22:09Z", "the Business price is now counted by node instead of by person. It changed before any order was taken."),
-                 ("1.2", "2026-12-24T22:12Z", "the Enterprise price is now public.")])
+                 ("1.2", "2026-12-24T22:12Z", "the Enterprise price is now public."),
+                 ("1.3", "2026-12-24T23:32Z", "the Business and Enterprise prices per node changed. They changed before any order was taken.")])
 
 
 def data_processing():
