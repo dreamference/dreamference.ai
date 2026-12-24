@@ -2,6 +2,8 @@
 """Static generator: i18n/*.json + site/ assets -> dist/. Standard library only."""
 import html, json, pathlib, shutil
 
+import legal_pages
+
 ROOT = pathlib.Path(__file__).parent
 OUT = ROOT / "dist"
 SITE_URL = "https://dreamference.ai"
@@ -120,7 +122,7 @@ def render_page(lang_info, t, slug, title, desc, body, page_depth, current=None,
         (t["foot.g_product"], [("ragon/", "Ragon"), (RAGON + "/docs/", t["foot.docs"]), (REPO + "/releases", t["foot.releases"])]),
         (t["foot.g_research"], [("research/", t["foot.research_notes"]), ("news/", t["foot.news"])]),
         (t["foot.g_company"], [("company/", t["foot.about"]), ("careers/", t["foot.careers"]), ("mailto:" + HELLO, t["foot.contact"]), (REPO, "GitHub")]),
-        (t["foot.g_legal"], [("legal/imprint/", t["foot.imprint"]), ("legal/privacy/", t["foot.privacy"]), (REPO + "/blob/main/SECURITY.md", t["foot.security"])]),
+        (t["foot.g_legal"], [(sr + "legal/", t["foot.g_legal"]), ("legal/imprint/", t["foot.imprint"]), ("legal/privacy/", t["foot.privacy"]), (REPO + "/blob/main/SECURITY.md", t["foot.security"])]),
     ]
 
     nav = "".join(
@@ -129,7 +131,7 @@ def render_page(lang_info, t, slug, title, desc, body, page_depth, current=None,
     )
     foot = "".join(
         f'<div><h2>{html.escape(g)}</h2><ul>'
-        + "".join(f'<li><a href="{(h if h.startswith(("http", "mailto:")) else lr + h)}">{html.escape(lbl)}</a></li>' for h, lbl in ls)
+        + "".join(f'<li><a href="{(h if h.startswith(("http", "mailto:", ".", "/")) else lr + h)}">{html.escape(lbl)}</a></li>' for h, lbl in ls)
         + "</ul></div>"
         for g, ls in foot_groups
     )
@@ -407,6 +409,7 @@ def build_sitemap(active_langs):
         for l in active_langs:
             loc = SITE_URL + lang_url_path(l["code"], slug)
             urls.append(f"  <url><loc>{html.escape(loc)}</loc></url>")
+    urls += [f"  <url><loc>{SITE_URL}/{slug}</loc></url>" for slug, *_ in legal_pages.PAGES]
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -441,6 +444,19 @@ def main():
                 encoding="utf-8",
             )
             total += 1
+
+        if code == "en":
+            # The company papers exist in English only, the binding text.
+            for slug, heading, desc, body in legal_pages.PAGES:
+                depth = slug.count("/")
+                f = OUT / slug / "index.html"
+                f.parent.mkdir(parents=True, exist_ok=True)
+                page = hero(html.escape(t["ui.legal_eyebrow"]), heading, "") + prose(body())
+                f.write_text(
+                    render_page(lang_info, t, slug, f"{heading} | {NAME}", desc, page, depth, None, [lang_info]),
+                    encoding="utf-8",
+                )
+                total += 1
 
     (OUT / "sitemap.xml").write_text(build_sitemap(active_langs), encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")

@@ -1,0 +1,10 @@
+{
+  "seller": "Dreamference, Inc.",
+  "email": "enterprise@dreamference.ai",
+  "price_usd_per_user_month": 15,
+  "billing": "billed yearly",
+  "minimum_usd_year": 10000,
+  "term": "one year",
+  "available_from": "0.9.13",
+  "case_retention_months": 12
+}

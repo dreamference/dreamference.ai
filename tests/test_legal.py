@@ -1,0 +1,76 @@
+"""The company papers under /legal/: dated, linked, and quoting one set of figures."""
+
+import json
+import os
+import pathlib
+import re
+
+import pytest
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+DIST = ROOT / "dist"
+SUPPORT = json.loads((ROOT / "data" / "support.json").read_text(encoding="utf-8"))
+PAGES = ["legal/support-terms", "legal/data-processing", "legal/licences", "legal/lifecycle"]
+
+
+def page(slug):
+    return (DIST / slug / "index.html").read_text(encoding="utf-8")
+
+
+def main_of(slug):
+    return re.search(r'<main id="main">(.*?)</main>', page(slug), re.S).group(1)
+
+
+@pytest.mark.parametrize("slug", PAGES)
+def test_each_paper_has_version_date_and_numbered_changes(slug):
+    body = main_of(slug)
+    assert "Version 1.0 &middot; 2026-12-24T16:17Z" in body
+    numbers = [int(n) for n in re.findall(r"<h2>(\d+)\. ", body)]
+    assert numbers == list(range(1, len(numbers) + 1))
+    assert re.search(r"<h2>\d+\. Changes</h2><ul><li>Version 1\.0, 2026-12-24T16:17Z", body)
+
+
+def test_index_links_the_papers_and_the_security_policy():
+    body = main_of("legal")
+    for slug in PAGES:
+        assert f'href="{slug.split("/")[1]}/"' in body
+    assert "/SECURITY.md" in body
+
+
+def test_footer_of_every_language_links_the_index():
+    for f in DIST.rglob("*.html"):
+        footer = f.read_text(encoding="utf-8").split('<footer class="site">')[1]
+        hrefs = re.findall(r'href="([^"]*legal/)"', footer)
+        assert len(hrefs) == 1, f
+        base, href = (DIST, hrefs[0].lstrip("/")) if hrefs[0].startswith("/") else (f.parent, hrefs[0])
+        assert (base / href).resolve() == (DIST / "legal").resolve(), (f, hrefs[0])
+
+
+def test_price_address_and_start_are_the_ruled_ones():
+    terms = main_of("legal/support-terms")
+    assert "15 USD per user per month, billed yearly. Minimum 10,000 USD a year. Introductory price." in terms
+    assert "mailto:enterprise@dreamference.ai" in terms
+    assert "from the 0.9.13 release" in terms
+    for slug in PAGES:
+        for address in re.findall(r"mailto:([^\"]+)", main_of(slug)):
+            assert address == SUPPORT["email"], slug
+
+
+@pytest.mark.skipif(not os.environ.get("RAGON_SITE_CHECKOUT"), reason="set RAGON_SITE_CHECKOUT to a ragon checkout that has the companies band")
+def test_figures_equal_the_ragon_site():
+    site = pathlib.Path(os.environ["RAGON_SITE_CHECKOUT"]) / "website"
+    band = json.loads((site / "i18n" / "next" / "companies" / "en.json").read_text(encoding="utf-8"))
+    builder = (site / "src" / "website_builder.py").read_text(encoding="utf-8")
+    assert band["companies.business_price"] == f"{SUPPORT['price_usd_per_user_month']} USD per user per month"
+    assert f"Minimum {SUPPORT['minimum_usd_year']:,} USD a year." in band["companies.business_terms"]
+    assert re.search(r'COMPANIES_EMAIL[^=]*= "([^"]+)"', builder).group(1) == SUPPORT["email"]
+
+
+def test_licence_table_covers_every_group():
+    data = json.loads((ROOT / "data" / "licences.json").read_text(encoding="utf-8"))
+    body = main_of("legal/licences")
+    for group in ("software", "models", "desk", "python", "node", "apps", "rocm", "plugins", "downloaded"):
+        assert data[group], group
+        for row in data[group]:
+            assert row["licence"] and row["url"].startswith("https://"), row
+    assert body.count("<tr><td>") == sum(len(data[g]) for g in ("software", "models", "desk", "python", "node", "apps", "rocm", "plugins", "downloaded"))

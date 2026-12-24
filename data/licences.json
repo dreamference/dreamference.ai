@@ -1,0 +1,912 @@
+{
+ "release": "0.9.11",
+ "software": [
+  {
+   "name": "Ragon (launchers, node tools, web and desktop apps)",
+   "licence": "AGPL-3.0-or-later",
+   "url": "https://github.com/dreamference/ragon/blob/v0.9.11/LICENSE"
+  },
+  {
+   "name": "ragon-engine (the model server)",
+   "licence": "AGPL-3.0",
+   "url": "https://github.com/dreamference/ragon-engine/blob/7014eb5d68c24d7551055a6594c162b21624be55/LICENSE"
+  },
+  {
+   "name": "The agent: a modified build of OpenAI Codex CLI",
+   "licence": "Apache-2.0",
+   "url": "https://github.com/dreamference/ragon/releases/download/v0.9.11/THIRD-PARTY-LICENSE-codex-cli.txt"
+  },
+  {
+   "name": "Notices of the Codex CLI (includes Ratatui, MIT)",
+   "licence": "Apache-2.0",
+   "url": "https://github.com/dreamference/ragon/releases/download/v0.9.11/THIRD-PARTY-NOTICE-codex-cli.txt"
+  }
+ ],
+ "models": [
+  {
+   "name": "Default model: RadixArk/Qwen3.8-27B-NVFP4 (quantised Qwen3.8-27B)",
+   "licence": "Apache-2.0",
+   "url": "https://huggingface.co/RadixArk/Qwen3.8-27B-NVFP4/blob/main/LICENSE"
+  },
+  {
+   "name": "Its base model: Qwen/Qwen3.8-27B",
+   "licence": "Apache-2.0",
+   "url": "https://huggingface.co/Qwen/Qwen3.8-27B"
+  },
+  {
+   "name": "Drafter and sparse head, served beside the default model",
+   "licence": "Apache-2.0",
+   "url": "https://github.com/dreamference/ragon/releases/download/models-2026-11-01/LICENSE"
+  },
+  {
+   "name": "Speech to text: Systran/faster-whisper-small",
+   "licence": "MIT",
+   "url": "https://huggingface.co/Systran/faster-whisper-small"
+  },
+  {
+   "name": "Image search: google/siglip-base-patch16-224",
+   "licence": "Apache-2.0",
+   "url": "https://huggingface.co/google/siglip-base-patch16-224"
+  }
+ ],
+ "desk": [
+  {
+   "name": "CPython 3.12.16",
+   "licence": "PSF-2.0",
+   "url": "https://spdx.org/licenses/PSF-2.0.html"
+  },
+  {
+   "name": "Node.js 24.23.0 (with its bundled packages)",
+   "licence": "MIT",
+   "url": "https://spdx.org/licenses/MIT.html"
+  },
+  {
+   "name": "numpy: GCC runtime library (libgfortran, libquadmath, libgcc) linked into bundled OpenBLAS",
+   "licence": "GPL-3.0-or-later WITH GCC-exception-3.1",
+   "url": "https://github.com/dreamference/ragon/blob/v0.9.11/ragon-rs/desk-env/pins/THIRD_PARTY_NOTICES.md"
+  },
+  {
+   "name": "reportlab: DarkGarden Type 1 fonts (seven files: binaries, AFM metrics and source)",
+   "licence": "GPL-2.0-or-later with a document-embedding exception",
+   "url": "https://github.com/dreamference/ragon/blob/v0.9.11/ragon-rs/desk-env/pins/THIRD_PARTY_NOTICES.md"
+  }
+ ],
+ "python": [
+  {
+   "name": "cffi 2.1.1",
+   "licence": "MIT-0",
+   "url": "https://pypi.org/project/cffi/2.1.1/"
+  },
+  {
+   "name": "charset-normalizer 3.5.3",
+   "licence": "MIT",
+   "url": "https://pypi.org/project/charset-normalizer/3.5.3/"
+  },
+  {
+   "name": "contourpy 1.4.0",
+   "licence": "BSD-3-Clause",
+   "url": "https://pypi.org/project/contourpy/1.4.0/"
+  },
+  {
+   "name": "cryptography 48.0.1",
+   "licence": "Apache-2.0 OR BSD-3-Clause",
+   "url": "https://pypi.org/project/cryptography/48.0.1/"
+  },
+  {
+   "name": "cryptography 51.0.0",
+   "licence": "Apache-2.0 OR BSD-3-Clause",
+   "url": "https://pypi.org/project/cryptography/51.0.0/"
+  },
+  {
+   "name": "cycler 0.12.1",
+   "licence": "BSD-3-Clause",
+   "url": "https://pypi.org/project/cycler/0.12.1/"
+  },
+  {
+   "name": "et-xmlfile 2.0.0",
+   "licence": "MIT",
+   "url": "https://pypi.org/project/et-xmlfile/2.0.0/"
+  },
+  {
+   "name": "fonttools 4.69.1",
+   "licence": "MIT",
+   "url": "https://pypi.org/project/fonttools/4.69.1/"
+  },
+  {
+   "name": "kiwisolver 1.5.1",
+   "licence": "BSD-3-Clause",
+   "url": "https://pypi.org/project/kiwisolver/1.5.1/"
+  },
+  {
+   "name": "lxml 6.2.0",
+   "licence": "BSD-3-Clause",
+   "url": "https://pypi.org/project/lxml/6.2.0/"
+  },
+  {
+   "name": "matplotlib 3.11.2",
+   "licence": "LicenseRef-Matplotlib",
+   "url": "https://pypi.org/project/matplotlib/3.11.2/"
+  },
+  {
+   "name": "numpy 2.5.5",
+   "licence": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+   "url": "https://pypi.org/project/numpy/2.5.5/"
+  },
+  {
+   "name": "openpyxl 3.1.5",
+   "licence": "MIT",
+   "url": "https://pypi.org/project/openpyxl/3.1.5/"
+  },
+  {
+   "name": "packaging 26.4",
+   "licence": "Apache-2.0 OR BSD-2-Clause",
+   "url": "https://pypi.org/project/packaging/26.4/"
+  },
+  {
+   "name": "pandas 3.1.1",
+   "licence": "BSD-3-Clause",
+   "url": "https://pypi.org/project/pandas/3.1.1/"
+  },
+  {
+   "name": "pdf2image 1.17.1",
+   "licence": "MIT",
+   "url": "https://pypi.org/project/pdf2image/1.17.1/"
+  },
+  {
+   "name": "pdfminer-six 20260107",
+   "licence": "MIT",
+   "url": "https://pypi.org/project/pdfminer-six/20260107/"
+  },
+  {
+   "name": "pdfplumber 0.11.11",
+   "licence": "MIT",
+   "url": "https://pypi.org/project/pdfplumber/0.11.11/"
+  },
+  {
+   "name": "pillow 13.0.0",
+   "licence": "MIT-CMU",
+   "url": "https://pypi.org/project/pillow/13.0.0/"
+  },
+  {
+   "name": "pycparser 3.12",
+   "licence": "BSD-3-Clause",
+   "url": "https://pypi.org/project/pycparser/3.12/"
+  },
+  {
+   "name": "pyparsing 3.3.3",
+   "licence": "MIT",
+   "url": "https://pypi.org/project/pyparsing/3.3.3/"
+  },
+  {
+   "name": "pypdf 7.2.0",
+   "licence": "BSD-3-Clause",
+   "url": "https://pypi.org/project/pypdf/7.2.0/"
+  },
+  {
+   "name": "pypdfium2 5.15.2",
+   "licence": "BSD-3-Clause AND Apache-2.0",
+   "url": "https://pypi.org/project/pypdfium2/5.15.2/"
+  },
+  {
+   "name": "python-dateutil 4.0.0",
+   "licence": "BSD-3-Clause",
+   "url": "https://pypi.org/project/python-dateutil/4.0.0/"
+  },
+  {
+   "name": "python-docx 1.2.0",
+   "licence": "MIT",
+   "url": "https://pypi.org/project/python-docx/1.2.0/"
+  },
+  {
+   "name": "python-pptx 1.0.2",
+   "licence": "MIT",
+   "url": "https://pypi.org/project/python-pptx/1.0.2/"
+  },
+  {
+   "name": "reportlab 5.1.2",
+   "licence": "BSD-3-Clause",
+   "url": "https://pypi.org/project/reportlab/5.1.2/"
+  },
+  {
+   "name": "typing-extensions 4.16.0",
+   "licence": "PSF-2.0",
+   "url": "https://pypi.org/project/typing-extensions/4.16.0/"
+  },
+  {
+   "name": "tzdata 2026.6",
+   "licence": "Apache-2.0",
+   "url": "https://pypi.org/project/tzdata/2026.6/"
+  },
+  {
+   "name": "xlsxwriter 3.3.4",
+   "licence": "BSD-2-Clause",
+   "url": "https://pypi.org/project/xlsxwriter/3.3.4/"
+  }
+ ],
+ "node": [
+  {
+   "name": "@skia-canvas/darwin-arm64 4.0.1",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/@skia-canvas/darwin-arm64/v/4.0.1"
+  },
+  {
+   "name": "@skia-canvas/darwin-x64 4.0.1",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/@skia-canvas/darwin-x64/v/4.0.1"
+  },
+  {
+   "name": "@skia-canvas/linux-arm64-glibc 4.0.1",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/@skia-canvas/linux-arm64-glibc/v/4.0.1"
+  },
+  {
+   "name": "@skia-canvas/linux-arm64-musl 4.0.1",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/@skia-canvas/linux-arm64-musl/v/4.0.1"
+  },
+  {
+   "name": "@skia-canvas/linux-x64-glibc 4.0.1",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/@skia-canvas/linux-x64-glibc/v/4.0.1"
+  },
+  {
+   "name": "@skia-canvas/linux-x64-musl 4.0.1",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/@skia-canvas/linux-x64-musl/v/4.0.1"
+  },
+  {
+   "name": "@skia-canvas/win32-arm64 4.0.1",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/@skia-canvas/win32-arm64/v/4.0.1"
+  },
+  {
+   "name": "@skia-canvas/win32-x64 4.0.1",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/@skia-canvas/win32-x64/v/4.0.1"
+  },
+  {
+   "name": "@types/node 22.20.7",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/@types/node/v/22.20.7"
+  },
+  {
+   "name": "@xmldom/xmldom 0.9.12",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/@xmldom/xmldom/v/0.9.12"
+  },
+  {
+   "name": "agent-base 9.0.0",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/agent-base/v/9.0.0"
+  },
+  {
+   "name": "brotli 2.2.0",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/brotli/v/2.2.0"
+  },
+  {
+   "name": "commander 13.1.0",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/commander/v/13.1.0"
+  },
+  {
+   "name": "core-util-is 1.0.3",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/core-util-is/v/1.0.3"
+  },
+  {
+   "name": "debug 4.4.3",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/debug/v/4.4.3"
+  },
+  {
+   "name": "detect-libc 2.1.2",
+   "licence": "Apache-2.0",
+   "url": "https://www.npmjs.com/package/detect-libc/v/2.1.2"
+  },
+  {
+   "name": "dfa 2.0.0",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/dfa/v/2.0.0"
+  },
+  {
+   "name": "esm 3.2.25",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/esm/v/3.2.25"
+  },
+  {
+   "name": "fflate 0.8.3",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/fflate/v/0.8.3"
+  },
+  {
+   "name": "follow-redirects 1.16.3",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/follow-redirects/v/1.16.3"
+  },
+  {
+   "name": "fontkit 3.0.0",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/fontkit/v/3.0.0"
+  },
+  {
+   "name": "https 1.0.0",
+   "licence": "ISC",
+   "url": "https://www.npmjs.com/package/https/v/1.0.0"
+  },
+  {
+   "name": "https-proxy-agent 9.1.0",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/https-proxy-agent/v/9.1.0"
+  },
+  {
+   "name": "image-size 1.2.1",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/image-size/v/1.2.1"
+  },
+  {
+   "name": "immediate 3.0.6",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/immediate/v/3.0.6"
+  },
+  {
+   "name": "inherits 2.0.4",
+   "licence": "ISC",
+   "url": "https://www.npmjs.com/package/inherits/v/2.0.4"
+  },
+  {
+   "name": "isarray 1.0.0",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/isarray/v/1.0.0"
+  },
+  {
+   "name": "jszip 3.10.2",
+   "licence": "(MIT OR GPL-3.0-or-later)",
+   "url": "https://www.npmjs.com/package/jszip/v/3.10.2"
+  },
+  {
+   "name": "lie 3.3.0",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/lie/v/3.3.0"
+  },
+  {
+   "name": "linebreak 2.0.0",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/linebreak/v/2.0.0"
+  },
+  {
+   "name": "mathjax-full 3.2.2",
+   "licence": "Apache-2.0",
+   "url": "https://www.npmjs.com/package/mathjax-full/v/3.2.2"
+  },
+  {
+   "name": "mhchemparser 4.2.1",
+   "licence": "Apache-2.0",
+   "url": "https://www.npmjs.com/package/mhchemparser/v/4.2.1"
+  },
+  {
+   "name": "mj-context-menu 0.6.1",
+   "licence": "Apache-2.0",
+   "url": "https://www.npmjs.com/package/mj-context-menu/v/0.6.1"
+  },
+  {
+   "name": "ms 2.1.3",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/ms/v/2.1.3"
+  },
+  {
+   "name": "pako 1.0.11",
+   "licence": "(MIT AND Zlib)",
+   "url": "https://www.npmjs.com/package/pako/v/1.0.11"
+  },
+  {
+   "name": "pptxgenjs 4.0.1",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/pptxgenjs/v/4.0.1"
+  },
+  {
+   "name": "prismjs 1.30.0",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/prismjs/v/1.30.0"
+  },
+  {
+   "name": "process-nextick-args 2.0.1",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/process-nextick-args/v/2.0.1"
+  },
+  {
+   "name": "proxy-agent-negotiate 1.1.0",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/proxy-agent-negotiate/v/1.1.0"
+  },
+  {
+   "name": "queue 6.0.2",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/queue/v/6.0.2"
+  },
+  {
+   "name": "readable-stream 2.3.8",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/readable-stream/v/2.3.8"
+  },
+  {
+   "name": "restructure 3.0.2",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/restructure/v/3.0.2"
+  },
+  {
+   "name": "safe-buffer 5.1.2",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/safe-buffer/v/5.1.2"
+  },
+  {
+   "name": "setimmediate 1.0.5",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/setimmediate/v/1.0.5"
+  },
+  {
+   "name": "skia-canvas 4.0.1",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/skia-canvas/v/4.0.1"
+  },
+  {
+   "name": "speech-rule-engine 4.1.5",
+   "licence": "Apache-2.0",
+   "url": "https://www.npmjs.com/package/speech-rule-engine/v/4.1.5"
+  },
+  {
+   "name": "string_decoder 1.1.1",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/string_decoder/v/1.1.1"
+  },
+  {
+   "name": "undici-types 6.21.0",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/undici-types/v/6.21.0"
+  },
+  {
+   "name": "unicode-properties 2.0.2",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/unicode-properties/v/2.0.2"
+  },
+  {
+   "name": "unicode-trie 3.0.0",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/unicode-trie/v/3.0.0"
+  },
+  {
+   "name": "util-deprecate 1.0.2",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/util-deprecate/v/1.0.2"
+  },
+  {
+   "name": "wicked-good-xpath 1.3.0",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/wicked-good-xpath/v/1.3.0"
+  }
+ ],
+ "apps": [
+  {
+   "name": "electron 42.11.11",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/electron/v/42.11.11"
+  },
+  {
+   "name": "react 19.3.0",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/react/v/19.3.0"
+  },
+  {
+   "name": "react-dom 19.3.0",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/react-dom/v/19.3.0"
+  },
+  {
+   "name": "marked 18.0.14",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/marked/v/18.0.14"
+  },
+  {
+   "name": "bonjour-service 1.4.4",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/bonjour-service/v/1.4.4"
+  },
+  {
+   "name": "smol-toml 1.8.0",
+   "licence": "BSD-3-Clause",
+   "url": "https://www.npmjs.com/package/smol-toml/v/1.8.0"
+  },
+  {
+   "name": "@xterm/addon-fit 0.11.0",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/@xterm/addon-fit/v/0.11.0"
+  },
+  {
+   "name": "@xterm/xterm 6.0.0",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/@xterm/xterm/v/6.0.0"
+  },
+  {
+   "name": "highlight.js 11.11.1",
+   "licence": "BSD-3-Clause",
+   "url": "https://www.npmjs.com/package/highlight.js/v/11.11.1"
+  },
+  {
+   "name": "mermaid 12.1.0",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/mermaid/v/12.1.0"
+  },
+  {
+   "name": "pdfjs-dist 4.10.38",
+   "licence": "Apache-2.0",
+   "url": "https://www.npmjs.com/package/pdfjs-dist/v/4.10.38"
+  },
+  {
+   "name": "Chromium, inside Electron",
+   "licence": "several",
+   "url": "https://github.com/electron/electron/blob/main/LICENSE"
+  },
+  {
+   "name": "Desktop icons",
+   "licence": "see text",
+   "url": "https://github.com/dreamference/ragon/blob/v0.9.11/desktop/ui/src/icons.LICENSE.txt"
+  },
+  {
+   "name": "Inter font",
+   "licence": "OFL-1.1",
+   "url": "https://github.com/rsms/inter/blob/master/LICENSE.txt"
+  },
+  {
+   "name": "JetBrains Mono font",
+   "licence": "OFL-1.1",
+   "url": "https://github.com/JetBrains/JetBrainsMono/blob/master/OFL.txt"
+  },
+  {
+   "name": "Atkinson Hyperlegible font",
+   "licence": "OFL-1.1",
+   "url": "https://github.com/googlefonts/atkinson-hyperlegible/blob/main/OFL.txt"
+  },
+  {
+   "name": "Common-password list (accounts)",
+   "licence": "see text",
+   "url": "https://github.com/dreamference/ragon/blob/v0.9.11/dreamference/accounts/data/common_passwords.LICENSE.txt"
+  }
+ ],
+ "rocm": [
+  {
+   "name": "HIP runtime (ROCm CLR)",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/blob/v0.9.11/docker/ragon-serve-hip/THIRD_PARTY_LICENSES.md"
+  },
+  {
+   "name": "ROCr, the HSA runtime",
+   "licence": "NCSA",
+   "url": "https://github.com/dreamference/ragon/blob/v0.9.11/docker/ragon-serve-hip/THIRD_PARTY_LICENSES.md"
+  },
+  {
+   "name": "AQLprofile (loaded by ROCr)",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/blob/v0.9.11/docker/ragon-serve-hip/THIRD_PARTY_LICENSES.md"
+  },
+  {
+   "name": "Comgr, the code object manager",
+   "licence": "Apache-2.0 WITH LLVM-exception",
+   "url": "https://github.com/dreamference/ragon/blob/v0.9.11/docker/ragon-serve-hip/THIRD_PARTY_LICENSES.md"
+  },
+  {
+   "name": "rocprofiler-register",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/blob/v0.9.11/docker/ragon-serve-hip/THIRD_PARTY_LICENSES.md"
+  },
+  {
+   "name": "TheRock kpack (packed device code)",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/blob/v0.9.11/docker/ragon-serve-hip/THIRD_PARTY_LICENSES.md"
+  },
+  {
+   "name": "LLVM (AMD's fork, linked by Comgr)",
+   "licence": "Apache-2.0 WITH LLVM-exception",
+   "url": "https://github.com/dreamference/ragon/blob/v0.9.11/docker/ragon-serve-hip/THIRD_PARTY_LICENSES.md"
+  },
+  {
+   "name": "Clang (AMD's fork, linked by Comgr)",
+   "licence": "Apache-2.0 WITH LLVM-exception",
+   "url": "https://github.com/dreamference/ragon/blob/v0.9.11/docker/ragon-serve-hip/THIRD_PARTY_LICENSES.md"
+  },
+  {
+   "name": "Zstandard 1.5.7",
+   "licence": "BSD-3-Clause OR GPL-2.0-only",
+   "url": "https://github.com/dreamference/ragon/blob/v0.9.11/docker/ragon-serve-hip/THIRD_PARTY_LICENSES.md"
+  },
+  {
+   "name": "zlib 1.3.2",
+   "licence": "Zlib",
+   "url": "https://github.com/dreamference/ragon/blob/v0.9.11/docker/ragon-serve-hip/THIRD_PARTY_LICENSES.md"
+  },
+  {
+   "name": "elfutils libelf",
+   "licence": "LGPL-3.0-or-later OR GPL-2.0-or-later",
+   "url": "https://github.com/dreamference/ragon/blob/v0.9.11/docker/ragon-serve-hip/THIRD_PARTY_LICENSES.md"
+  },
+  {
+   "name": "libdrm",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/blob/v0.9.11/docker/ragon-serve-hip/THIRD_PARTY_LICENSES.md"
+  },
+  {
+   "name": "libdrm (amdgpu)",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/blob/v0.9.11/docker/ragon-serve-hip/THIRD_PARTY_LICENSES.md"
+  },
+  {
+   "name": "libdrm (amdgpu marketing names)",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/blob/v0.9.11/docker/ragon-serve-hip/THIRD_PARTY_LICENSES.md"
+  },
+  {
+   "name": "numactl libnuma",
+   "licence": "LGPL-2.1-only",
+   "url": "https://github.com/dreamference/ragon/blob/v0.9.11/docker/ragon-serve-hip/THIRD_PARTY_LICENSES.md"
+  },
+  {
+   "name": "XZ Utils 5.8.1 liblzma",
+   "licence": "0BSD",
+   "url": "https://github.com/dreamference/ragon/blob/v0.9.11/docker/ragon-serve-hip/THIRD_PARTY_LICENSES.md"
+  },
+  {
+   "name": "bzip2",
+   "licence": "bzip2-1.0.6",
+   "url": "https://github.com/dreamference/ragon/blob/v0.9.11/docker/ragon-serve-hip/THIRD_PARTY_LICENSES.md"
+  }
+ ],
+ "plugins": [
+  {
+   "name": "Atlassian Rovo",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/releases/download/v0.9.11/plugins-mirror.tar.zst"
+  },
+  {
+   "name": "Boltz",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/releases/download/v0.9.11/plugins-mirror.tar.zst"
+  },
+  {
+   "name": "Build iOS Apps",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/releases/download/v0.9.11/plugins-mirror.tar.zst"
+  },
+  {
+   "name": "Build macOS Apps",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/releases/download/v0.9.11/plugins-mirror.tar.zst"
+  },
+  {
+   "name": "Build Web Apps",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/releases/download/v0.9.11/plugins-mirror.tar.zst"
+  },
+  {
+   "name": "Build Web Data Visualization",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/releases/download/v0.9.11/plugins-mirror.tar.zst"
+  },
+  {
+   "name": "CircleCI",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/releases/download/v0.9.11/plugins-mirror.tar.zst"
+  },
+  {
+   "name": "ClickUp",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/releases/download/v0.9.11/plugins-mirror.tar.zst"
+  },
+  {
+   "name": "Cloudflare",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/releases/download/v0.9.11/plugins-mirror.tar.zst"
+  },
+  {
+   "name": "CodeRabbit",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/releases/download/v0.9.11/plugins-mirror.tar.zst"
+  },
+  {
+   "name": "Daybreak",
+   "licence": "Apache-2.0",
+   "url": "https://github.com/dreamference/ragon/releases/download/v0.9.11/plugins-mirror.tar.zst"
+  },
+  {
+   "name": "Expo",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/releases/download/v0.9.11/plugins-mirror.tar.zst"
+  },
+  {
+   "name": "Game Studio",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/releases/download/v0.9.11/plugins-mirror.tar.zst"
+  },
+  {
+   "name": "GitHub",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/releases/download/v0.9.11/plugins-mirror.tar.zst"
+  },
+  {
+   "name": "Gmail",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/releases/download/v0.9.11/plugins-mirror.tar.zst"
+  },
+  {
+   "name": "Google Calendar",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/releases/download/v0.9.11/plugins-mirror.tar.zst"
+  },
+  {
+   "name": "Google Drive",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/releases/download/v0.9.11/plugins-mirror.tar.zst"
+  },
+  {
+   "name": "Granola",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/releases/download/v0.9.11/plugins-mirror.tar.zst"
+  },
+  {
+   "name": "HyperFrames by HeyGen",
+   "licence": "Apache-2.0",
+   "url": "https://github.com/dreamference/ragon/releases/download/v0.9.11/plugins-mirror.tar.zst"
+  },
+  {
+   "name": "Linear",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/releases/download/v0.9.11/plugins-mirror.tar.zst"
+  },
+  {
+   "name": "Mixpanel Headless",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/releases/download/v0.9.11/plugins-mirror.tar.zst"
+  },
+  {
+   "name": "Life Sciences NGS Analysis",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/releases/download/v0.9.11/plugins-mirror.tar.zst"
+  },
+  {
+   "name": "Notion",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/releases/download/v0.9.11/plugins-mirror.tar.zst"
+  },
+  {
+   "name": "Outlook Calendar",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/releases/download/v0.9.11/plugins-mirror.tar.zst"
+  },
+  {
+   "name": "Outlook Email",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/releases/download/v0.9.11/plugins-mirror.tar.zst"
+  },
+  {
+   "name": "Plugin Eval",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/releases/download/v0.9.11/plugins-mirror.tar.zst"
+  },
+  {
+   "name": "PostHog",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/releases/download/v0.9.11/plugins-mirror.tar.zst"
+  },
+  {
+   "name": "Remotion",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/releases/download/v0.9.11/plugins-mirror.tar.zst"
+  },
+  {
+   "name": "Sentry",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/releases/download/v0.9.11/plugins-mirror.tar.zst"
+  },
+  {
+   "name": "SharePoint",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/releases/download/v0.9.11/plugins-mirror.tar.zst"
+  },
+  {
+   "name": "Slack",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/releases/download/v0.9.11/plugins-mirror.tar.zst"
+  },
+  {
+   "name": "Supabase",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/releases/download/v0.9.11/plugins-mirror.tar.zst"
+  },
+  {
+   "name": "Superpowers",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/releases/download/v0.9.11/plugins-mirror.tar.zst"
+  },
+  {
+   "name": "Teams",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/releases/download/v0.9.11/plugins-mirror.tar.zst"
+  },
+  {
+   "name": "Temporal",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/releases/download/v0.9.11/plugins-mirror.tar.zst"
+  },
+  {
+   "name": "Test Android Apps",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/releases/download/v0.9.11/plugins-mirror.tar.zst"
+  },
+  {
+   "name": "Twilio Developer Kit",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/releases/download/v0.9.11/plugins-mirror.tar.zst"
+  },
+  {
+   "name": "Vercel",
+   "licence": "Apache-2.0",
+   "url": "https://github.com/dreamference/ragon/releases/download/v0.9.11/plugins-mirror.tar.zst"
+  },
+  {
+   "name": "Zoom",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/releases/download/v0.9.11/plugins-mirror.tar.zst"
+  },
+  {
+   "name": "Zotero",
+   "licence": "MIT",
+   "url": "https://github.com/dreamference/ragon/releases/download/v0.9.11/plugins-mirror.tar.zst"
+  }
+ ],
+ "windows_engine_libraries": [
+  "MSVCP140.dll",
+  "VCRUNTIME140.dll",
+  "VCRUNTIME140_1.dll",
+  "amd_comgr.dll",
+  "amdhip64_7.dll",
+  "hiprtc-builtins0715.dll",
+  "hiprtc0715.dll",
+  "icudt79.dll",
+  "icuuc79.dll",
+  "jpeg62.dll",
+  "libpng16.dll",
+  "libwebpdecoder.dll",
+  "libz.dll",
+  "pcre2-8.dll",
+  "rocm_kpack.dll"
+ ],
+ "mac_engine_libraries": [
+  "libicudata.79.dylib",
+  "libicuuc.79.dylib"
+ ],
+ "downloaded": [
+  {
+   "name": "SearXNG (web search)",
+   "licence": "AGPL-3.0",
+   "url": "https://github.com/searxng/searxng/blob/master/LICENSE"
+  },
+  {
+   "name": "Speaches (speech server)",
+   "licence": "MIT",
+   "url": "https://github.com/speaches-ai/speaches/blob/master/LICENSE"
+  },
+  {
+   "name": "Infinity (image search server)",
+   "licence": "MIT",
+   "url": "https://github.com/michaelfeil/infinity/blob/main/LICENSE"
+  },
+  {
+   "name": "signal-cli (Signal bridge)",
+   "licence": "GPL-3.0",
+   "url": "https://github.com/AsamK/signal-cli/blob/master/LICENSE"
+  },
+  {
+   "name": "OpenHands (optional)",
+   "licence": "MIT",
+   "url": "https://github.com/OpenHands/OpenHands/blob/main/LICENSE"
+  }
+ ]
+}

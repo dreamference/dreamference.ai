@@ -7,6 +7,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 subprocess.run([sys.executable, str(ROOT / "build.py")], check=True, capture_output=True)
 DIST = ROOT / "dist"
 PAGES = sorted(DIST.rglob("*.html"))
+LEGAL_SLUGS = ["legal/", "legal/support-terms/", "legal/data-processing/", "legal/licences/", "legal/lifecycle/"]
+LEGAL_FILES = [(slug + "index.html", slug) for slug in LEGAL_SLUGS]  # English only
 LANGUAGES = json.loads((ROOT / "i18n" / "languages.json").read_text(encoding="utf-8"))
 LANG_BY_CODE = {l["code"]: l for l in LANGUAGES}
 EN_I18N = json.loads((ROOT / "i18n" / "en.json").read_text(encoding="utf-8"))
@@ -145,7 +147,7 @@ def page_lang_and_slug(f: pathlib.Path) -> tuple[str, str]:
     else:
         code = "en"
         sub = "/".join(rel_parts)
-    slug = dict(PAGE_FILES)[sub]
+    slug = dict(PAGE_FILES + LEGAL_FILES)[sub]
     return code, slug
 
 
@@ -156,8 +158,9 @@ def test_pages_exist_all_20_languages_and_sitemap():
     for code in EXPECTED_LANG_CODES:
         for rel_file, _ in PAGE_FILES:
             expected.add(rel_file if code == "en" else f"{code}/{rel_file}")
+    expected |= {rel_file for rel_file, _ in LEGAL_FILES}
     assert names == expected, f"missing={expected - names}, extra={names - expected}"
-    assert len(PAGES) == 20 * 9
+    assert len(PAGES) == 20 * 9 + len(LEGAL_SLUGS)
 
     sitemap = DIST / "sitemap.xml"
     assert sitemap.exists()
@@ -171,6 +174,7 @@ def test_pages_exist_all_20_languages_and_sitemap():
                 continue
             prefix = "/" if code == "en" else f"/{code}/"
             expected_locs.add(f"https://dreamference.ai{prefix}{slug}")
+    expected_locs |= {f"https://dreamference.ai/{slug}" for slug in LEGAL_SLUGS}
     assert locs == expected_locs
     assert all("404" not in u for u in locs)
     assert "Sitemap: https://dreamference.ai/sitemap.xml" in (DIST / "robots.txt").read_text(encoding="utf-8")
@@ -249,6 +253,11 @@ def test_one_h1_title_landmarks_lang_dir_hreflang_canonical_and_picker():
 
         expected_path = f"/{slug}" if code == "en" else f"/{code}/{slug}"
         assert p.canonical == f"https://dreamference.ai{expected_path}", (f, p.canonical)
+
+        if slug in LEGAL_SLUGS:
+            assert code == "en" and [c for c, _, _, _ in p.picker_langs] == ["en"], f
+            assert set(p.alternates) == {"en", "x-default"}, f
+            continue
 
         assert len(p.alternates) == 21, (f, len(p.alternates))
         assert p.alternates.get("x-default") == f"https://dreamference.ai/{slug}", f
@@ -370,7 +379,9 @@ def test_pending_translations_name_real_keys_and_languages():
 
 def test_page_weight_budget():
     for f in PAGES:
-        assert f.stat().st_size < 30_000, f"{f}: {f.stat().st_size} bytes"
+        # The licence tables list some 190 components.
+        limit = 80_000 if f.parent == DIST / "legal" / "licences" else 30_000
+        assert f.stat().st_size < limit, f"{f}: {f.stat().st_size} bytes"
     assert (DIST / "style.css").stat().st_size < 12_000
 
 
