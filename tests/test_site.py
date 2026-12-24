@@ -221,7 +221,10 @@ def test_i18n_keys_complete_and_translated():
             assert "Dreamference, Inc." in data["home.desc"]
             assert "Ragon" in data["product.desc"]
             assert "DGX Spark" in data["product.lede"]
-            assert "27" in data["research.abstract_p1"]
+            # A language listed in pending.json still carries the earlier English text
+            pending = json.loads((ROOT / "i18n" / "pending.json").read_text(encoding="utf-8"))
+            if code not in pending.get("research.abstract_p1", []):
+                assert "GB10" in data["research.abstract_p1"]
             # The paper describes a version in development; every language says which one
             assert "1.0" in data["research.abstract_p2"]
             # Paper button and eyebrow mark the PDF as English (differs from plain "(PDF)")
