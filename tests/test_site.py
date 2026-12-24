@@ -1,4 +1,4 @@
-import contextlib, fcntl, functools, hashlib, http.server, json, os, pathlib, re, shutil, socket, subprocess, sys, tempfile, threading, time
+import contextlib, fcntl, functools, hashlib, html, http.server, json, os, pathlib, re, shutil, socket, subprocess, sys, tempfile, threading, time
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 import pytest
@@ -29,7 +29,7 @@ PAGE_FILES = [
 
 # SHA-256 digests of English <title> + <meta name="description"> + <main id="main">...</main> from commit 118fd91
 ENGLISH_MAIN_HASHES = {
-    "index.html": "2ba9f187d7547cfefb20d6ad05667eb97eb02b64cbd49764aaee63e42511f88e",
+    "index.html": "0511de5c7fca4ff98419ad8be333d2716fde29a66e649d3e0da0e16bd786696d",
     "ragon/index.html": "abac3ed2d643ee53305f7e5a7fa601463a14548fa9377676dabe2498875de683",
     "research/index.html": "72390abe6754310fb05f2511ba56b13a5d1998cf30e7bb74dcb536dde84fdd76",
     "company/index.html": "a49668839fbaeb5f0084cc3b0008421173ee213f4709cb3d88db250c7560ae98",
@@ -310,6 +310,17 @@ def test_links_resolve():
             if path.is_dir():
                 path = path / "index.html"
             assert path.exists(), (f, r)
+
+
+def test_front_page_and_menu_point_to_the_support_plans():
+    for l in LANGUAGES:
+        code = l["code"]
+        page = (DIST / ("index.html" if code == "en" else f"{code}/index.html")).read_text(encoding="utf-8")
+        i18n = json.loads((ROOT / "i18n" / f"{code}.json").read_text(encoding="utf-8"))
+        target = "https://ragon.dreamference.ai/" + ("" if code == "en" else f"{code}/") + "#companies"
+        link = f'href="{target}">{html.escape(i18n["nav.plans"])}</a>'
+        header, main = page.split('<main id="main">', 1)
+        assert link in header and link in main, code
 
 
 def test_no_external_runtime_requests():

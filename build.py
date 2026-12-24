@@ -83,6 +83,11 @@ def lang_url_path(code, slug):
     return f"/{slug}" if code == "en" else f"/{code}/{slug}"
 
 
+def plans_url(code):
+    """The support plans and prices on the Ragon site, in the reader's language."""
+    return f"{RAGON}/#companies" if code == "en" else f"{RAGON}/{code}/#companies"
+
+
 def link(href, lang_depth):
     return href if href.startswith(("http", "mailto:", "/")) else rel(lang_depth) + href
 
@@ -117,6 +122,7 @@ def render_page(lang_info, t, slug, title, desc, body, page_depth, current=None,
         ("news/", t["nav.news"]),
         ("company/", t["nav.company"]),
         ("careers/", t["nav.careers"]),
+        (plans_url(code), t["nav.plans"]),
     ]
     foot_groups = [
         (t["foot.g_product"], [("ragon/", "Ragon"), (RAGON + "/docs/", t["foot.docs"]), (REPO + "/releases", t["foot.releases"])]),
@@ -126,7 +132,7 @@ def render_page(lang_info, t, slug, title, desc, body, page_depth, current=None,
     ]
 
     nav = "".join(
-        f'<li><a href="{lr}{h}"{" aria-current=page" if h == current else ""}>{html.escape(label)}</a></li>'
+        f'<li><a href="{h if h.startswith("http") else lr + h}"{" aria-current=page" if h == current else ""}>{html.escape(label)}</a></li>'
         for h, label in nav_items
     )
     foot = "".join(
@@ -223,7 +229,8 @@ def build_pages_for_lang(lang_info, t):
             t["home.h1"],
             t["home.lede"],
             f'<div class="btns"><a class="btn" href="ragon/">{html.escape(t["home.btn_ragon"])}</a>'
-            f'<a class="btn ghost" href="company/">{html.escape(t["home.btn_company"])}</a></div>',
+            f'<a class="btn ghost" href="company/">{html.escape(t["home.btn_company"])}</a>'
+            f'<a class="btn ghost" href="{plans_url(code)}">{html.escape(t["nav.plans"])}</a></div>',
         )
         + f'''<hr class="rule">
 <section><div class="wrap"><p class="eyebrow">{html.escape(t["home.latest_eyebrow"])}</p><h2>{html.escape(t["home.latest_h2"])}</h2>
