@@ -148,7 +148,7 @@ def lifecycle():
         [
             ("Supported version", p(f'The newest release is the supported one. See the <a href="{REPO}/releases/latest">latest release</a>.')),
             ("Fixes", ul("Fixes ship in a new release.", "We do not promise fixes for older releases.", "To update, run <code>ragon update</code>.")),
-            ("Long-term support", p("Long-term support starts with the 1.0 release. We have not set its length yet. We will publish it on this page. We give no date for 1.0 here.")),
+            ("Long-term support", p("Long-term support starts with the 1.0 release. Each long-term support line is supported for 15 months, and a new line starts every 12 months, so the old line and the new one are both supported for 3 months. Long-term support lines get fixes only (security, data loss, serious faults), no features. We give no date for 1.0 here.")),
             ("Paid support", p(f'Paid support is available from the {SUPPORT["available_from"]} release. See the <a href="../support-terms/">support terms</a>.')),
         ])
 

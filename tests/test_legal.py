@@ -74,3 +74,11 @@ def test_licence_table_covers_every_group():
         for row in data[group]:
             assert row["licence"] and row["url"].startswith("https://"), row
     assert body.count("<tr><td>") == sum(len(data[g]) for g in ("software", "models", "desk", "python", "node", "apps", "rocm", "plugins", "downloaded"))
+
+
+def test_lifecycle_states_the_ruled_long_term_support_length():
+    text = main_of("legal/lifecycle")
+    assert "supported for 15 months" in text
+    assert "a new line starts every 12 months" in text
+    assert "both supported for 3 months" in text
+    assert "not set its length" not in text
