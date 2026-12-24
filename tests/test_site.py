@@ -31,7 +31,7 @@ PAGE_FILES = [
 ENGLISH_MAIN_HASHES = {
     "index.html": "2ba9f187d7547cfefb20d6ad05667eb97eb02b64cbd49764aaee63e42511f88e",
     "ragon/index.html": "abac3ed2d643ee53305f7e5a7fa601463a14548fa9377676dabe2498875de683",
-    "research/index.html": "9530cdb30e64c3354de5688123ea6eeffcc18127eea738542e9cb9f74c7b504c",
+    "research/index.html": "72390abe6754310fb05f2511ba56b13a5d1998cf30e7bb74dcb536dde84fdd76",
     "company/index.html": "a49668839fbaeb5f0084cc3b0008421173ee213f4709cb3d88db250c7560ae98",
     "news/index.html": "1c291ef743574cecfcab164ccf4bc2c37418cc4ea3713b2fe73431734fc67072",
     "careers/index.html": "58f732a2f14885486e03f74bf12afa5148fcb16d5cf0b7223ad4d8bc0a9ebf87",
@@ -229,8 +229,8 @@ def test_i18n_keys_complete_and_translated():
             pending = json.loads((ROOT / "i18n" / "pending.json").read_text(encoding="utf-8"))
             if code not in pending.get("research.abstract_p1", []):
                 assert "GB10" in data["research.abstract_p1"]
-            # The paper describes a version in development; every language says which one
-            assert "1.0" in data["research.abstract_p2"]
+            # Joining machines is in test; every language names the release
+            assert "0.9.12" in data["research.abstract_p2"]
             # Paper button and eyebrow mark the PDF as English (differs from plain "(PDF)")
             assert data["research.paper_btn"].strip() != EN_I18N["research.paper_btn"].strip()
             assert "href=\"{en_href}\"" in data["legal.english_governs_html"]
@@ -238,7 +238,7 @@ def test_i18n_keys_complete_and_translated():
 
 
 def test_one_h1_title_landmarks_lang_dir_hreflang_canonical_and_picker():
-    paper_title = "Ragon: a self-assembling AI cluster of shared-memory machines"
+    paper_title = "Ragon: AI on hardware you own"
     for f in PAGES:
         p = parse(f)
         t = f.read_text(encoding="utf-8")
@@ -279,6 +279,7 @@ def test_one_h1_title_landmarks_lang_dir_hreflang_canonical_and_picker():
         if slug == "research/":
             assert paper_title in t, f
             assert 'papers/ragon.pdf"' in t and 'papers/ragon-2026-10.pdf"' in t, f
+            assert 'papers/ragon-journal.pdf"' in t, f
             assert 'papers/ragon-2026-12-23.pdf"' in t, f
             assert 'papers/ragon-2026-12-24.pdf"' in t, f
             if code != "en":
@@ -387,7 +388,8 @@ def test_page_weight_budget():
 
 def test_papers_are_the_checked_files_and_anonymous():
     papers = {
-        "ragon.pdf": "a674b10631c4b91e518f8a3a3cddd3e218649a4453d75e3d30b96127c13c084e",
+        "ragon.pdf": "bc6c5922975cdcbd8a4f07f2f85d91d6108010abb12be1118e5f185a539b8367",
+        "ragon-journal.pdf": "a674b10631c4b91e518f8a3a3cddd3e218649a4453d75e3d30b96127c13c084e",
         "ragon-2026-12-24.pdf": "6d026dce9045dabb50f1d375bf2beaa5ac664ccd8e339b64518def421653d789",
         "ragon-2026-12-23.pdf": "7957bff0c902b0f523ce9cee27c3b052dc5f62719d6a742a17e82e44733cbb23",
         "ragon-2026-10.pdf": "8c07b5d9e3c2a0713ffe7060132bdb6a010ac61ed7a0bf074b65cc10aeefcecb",

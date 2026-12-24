@@ -13,7 +13,7 @@ REPO = "https://github.com/dreamference/ragon"
 HELLO = "hello@dreamference.ai"
 CAREERS = "careers@dreamference.ai"
 PAPER_SHA = "a674b10631c4b91e518f8a3a3cddd3e218649a4453d75e3d30b96127c13c084e"
-PAPER_TITLE = "Ragon: a self-assembling AI cluster of shared-memory machines"
+PAPER_TITLE = "Ragon: AI on hardware you own"
 
 LANGUAGES = json.loads((ROOT / "i18n" / "languages.json").read_text(encoding="utf-8"))
 PAGE_SLUGS = [
@@ -196,6 +196,7 @@ def build_pages_for_lang(lang_info, t):
     code = lang_info["code"]
     site_depth_1 = 1 if code == "en" else 2
     paper_href = rel(site_depth_1) + "papers/ragon.pdf"
+    paper_journal_href = rel(site_depth_1) + "papers/ragon-journal.pdf"
     paper_prev24_href = rel(site_depth_1) + "papers/ragon-2026-12-24.pdf"
     paper_prev_href = rel(site_depth_1) + "papers/ragon-2026-12-23.pdf"
     paper_oct_href = rel(site_depth_1) + "papers/ragon-2026-10.pdf"
@@ -277,6 +278,7 @@ def build_pages_for_lang(lang_info, t):
         + f'<section><div class="wrap"><h2>{html.escape(t["research.paper_h2"])}</h2><div class="split"><div><p class="eyebrow">{t["research.paper_eyebrow"]}</p>'
         + f'{paper_h3}<p>{html.escape(t["research.paper_by"])}</p>'
         + f'<div class="btns"><a class="btn" href="{paper_href}"{paper_btn_attrs}>{html.escape(t["research.paper_btn"])}</a></div>'
+        + f'<p class="prev"><a href="{paper_journal_href}"{paper_btn_attrs}>{html.escape(t["research.paper_journal"])}</a></p>'
         + f'<p class="prev"><a href="{paper_prev24_href}"{paper_btn_attrs}>{html.escape(t["research.paper_prev_24"])}</a></p>'
         + f'<p class="prev"><a href="{paper_prev_href}"{paper_btn_attrs}>{html.escape(t["research.paper_prev"])}</a></p>'
         + f'<p class="prev"><a href="{paper_oct_href}"{paper_btn_attrs}>{html.escape(t["research.paper_prev_oct"])}</a></p></div>'
