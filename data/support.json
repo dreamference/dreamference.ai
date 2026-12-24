@@ -1,11 +1,12 @@
 {
   "seller": "Dreamference, Inc.",
   "email": "enterprise@dreamference.ai",
-  "business_usd_month": 2000,
-  "business_usd_year": 24000,
+  "business_usd_month": 5000,
+  "business_usd_year": 60000,
   "business_billing": "yearly",
   "business_nodes_included": 40,
-  "enterprise_from_usd_year": 50000,
+  "enterprise_from_usd_month": 10000,
+  "enterprise_from_usd_year": 120000,
   "term": "one year",
   "available_from": "0.9.13",
   "case_retention_months": 12

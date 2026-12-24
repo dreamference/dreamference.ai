@@ -21,7 +21,8 @@ MAIL = f'<a href="mailto:{SUPPORT["email"]}">{SUPPORT["email"]}</a>'
 PRICE = (f'{SUPPORT["business_usd_month"]:,} USD a month, billed {SUPPORT["business_billing"]} '
          f'({SUPPORT["business_usd_year"]:,} USD a year)')
 NODES = f'Up to {SUPPORT["business_nodes_included"]} nodes'
-ENTERPRISE_PRICE = f'From {SUPPORT["enterprise_from_usd_year"]:,} USD a year'
+ENTERPRISE_PRICE = (f'From {SUPPORT["enterprise_from_usd_month"]:,} USD a month, billed {SUPPORT["business_billing"]} '
+                    f'(from {SUPPORT["enterprise_from_usd_year"]:,} USD a year)')
 
 
 def p(text):
@@ -106,7 +107,8 @@ def support_terms():
                  ("1.2", "2026-12-24T22:12Z", "the Enterprise price is now public."),
                  ("1.3", "2026-12-24T23:32Z", "the Business and Enterprise prices per node changed. They changed before any order was taken."),
                  ("1.4", "2026-12-24T23:50Z", "the form of the price changed: one price a year, with a number of nodes for Business, instead of a price per node. It changed before any order was taken."),
-                 ("1.5", "2026-12-24T23:50Z", "the form of the price changed: Business is stated as a price a month, billed yearly. It changed before any order was taken.")])
+                 ("1.5", "2026-12-24T23:50Z", "the form of the price changed: Business is stated as a price a month, billed yearly. It changed before any order was taken."),
+                 ("1.6", "2026-12-24T23:55Z", "the Business and Enterprise prices changed, and Enterprise is stated as a price a month, billed yearly. They changed before any order was taken.")])
 
 
 def data_processing():

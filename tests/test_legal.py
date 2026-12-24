@@ -24,7 +24,7 @@ def main_of(slug):
 @pytest.mark.parametrize("slug", PAGES)
 def test_each_paper_has_version_date_and_numbered_changes(slug):
     body = main_of(slug)
-    version = "1.5 &middot; 2026-12-24T23:50Z" if slug == "legal/support-terms" else "1.0 &middot; 2026-12-24T16:17Z"
+    version = "1.6 &middot; 2026-12-24T23:55Z" if slug == "legal/support-terms" else "1.0 &middot; 2026-12-24T16:17Z"
     assert f"Version {version}" in body
     numbers = [int(n) for n in re.findall(r"<h2>(\d+)\. ", body)]
     assert numbers == list(range(1, len(numbers) + 1))
@@ -49,17 +49,17 @@ def test_footer_of_every_language_links_the_index():
 
 def test_price_address_and_start_are_the_ruled_ones():
     terms = main_of("legal/support-terms")
-    assert "2,000 USD a month, billed yearly (24,000 USD a year). Up to 40 nodes. Introductory price." in terms
-    assert "From 50,000 USD a year. Larger clusters and your own terms, agreed in writing." in terms
+    assert "5,000 USD a month, billed yearly (60,000 USD a year). Up to 40 nodes. Introductory price." in terms
+    assert "From 10,000 USD a month, billed yearly (from 120,000 USD a year). Larger clusters and your own terms, agreed in writing." in terms
     assert "talk to us" in terms
-    for gone in ("per node per year", "600 USD", "1,200", "2,400", "4,800", "15,000", "25,000", "Minimum"):
+    for gone in ("per node per year", "600 USD", "1,200", "2,400", "4,800", "15,000", "25,000", "2,000 USD", "24,000", "50,000", "Minimum"):
         assert gone not in terms, gone
     assert "Contact us" not in terms
     assert "mailto:enterprise@dreamference.ai" in terms
     assert "from the 0.9.13 release" in terms
     assert "A node is a machine that serves the Ragon model for your installation, including a standby." in terms
     assert "the number of nodes and the start date" in terms
-    assert "per user" not in terms and "10,000" not in terms and "15 USD" not in terms
+    assert "per user" not in terms and "15 USD" not in terms
     for slug in PAGES:
         for address in re.findall(r"mailto:([^\"]+)", main_of(slug)):
             assert address == SUPPORT["email"], slug
@@ -87,7 +87,9 @@ def test_figures_equal_the_ragon_site():
     assert shown("business_terms").startswith(
         f"Billed {SUPPORT['business_billing']} ({SUPPORT['business_usd_year']:,} USD a year). "
         f"Up to {SUPPORT['business_nodes_included']} nodes.")
-    assert shown("enterprise_price") == f"From {SUPPORT['enterprise_from_usd_year']:,} USD a year"
+    assert shown("enterprise_price") == f"From {SUPPORT['enterprise_from_usd_month']:,} USD a month"
+    assert shown("enterprise_terms").startswith(
+        f"Billed {SUPPORT['business_billing']} (from {SUPPORT['enterprise_from_usd_year']:,} USD a year). ")
     assert re.search(r'COMPANIES_EMAIL[^=]*= "([^"]+)"', builder).group(1) == SUPPORT["email"]
 
 
