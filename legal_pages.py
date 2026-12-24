@@ -21,6 +21,8 @@ MAIL = f'<a href="mailto:{SUPPORT["email"]}">{SUPPORT["email"]}</a>'
 PRICE = (f'{SUPPORT["price_usd_per_node_year"]:,} USD per node per year '
          f'({SUPPORT["price_usd_per_node_year"] // 12:,} USD per node per month)')
 MINIMUM = f'{SUPPORT["minimum_usd_year"]:,} USD a year'
+ENTERPRISE_PRICE = f'From {SUPPORT["enterprise_from_usd_per_node_year"]:,} USD per node per year'
+ENTERPRISE_MINIMUM = f'{SUPPORT["enterprise_minimum_usd_year"]:,} USD a year'
 
 
 def p(text):
@@ -60,7 +62,8 @@ def support_terms():
                 ["Community", "Free", f'The <a href="{REPO}/issues">public issue tracker</a> for questions and bug reports. No reply time is promised.'],
                 ["Business", f"{PRICE}, {SUPPORT['billing']}. Minimum {MINIMUM}. Introductory price.",
                  "Support by email in business hours, a first reply within one working day, security notices by email, and long-term support once it starts with the 1.0 release."],
-                ["Enterprise", "Contact us", "Terms agreed in writing for each customer. They can include faster replies, a named engineer, and help with roll-out and company sign-in."],
+                ["Enterprise", f"{ENTERPRISE_PRICE}. Minimum {ENTERPRISE_MINIMUM}. Terms agreed in writing.",
+                 f"Faster replies, a named engineer, and help with roll-out and company sign-in, as agreed. Available from the {start} release. Talk to us: {MAIL}."],
             ]) + ul(
                 "A node is a machine that serves the Ragon model for your installation, including a standby. Client computers and users are not counted.",
                 "The price does not include taxes.",
@@ -100,7 +103,8 @@ def support_terms():
                 "Writing or changing your own code or systems.")),
             ("Security reports", p(f'Report a vulnerability as the <a href="{SECURITY}">security policy</a> says, not as a support request. Anyone can do this, with or without a support order.')),
             ("Changes to these terms", p("We publish a new version on this page with its date. A change does not reduce what you have ordered for a term that is running.")),
-        ], changes=[("1.1", "2026-12-24T22:09Z", "the Business price is now counted by node instead of by person. It changed before any order was taken.")])
+        ], changes=[("1.1", "2026-12-24T22:09Z", "the Business price is now counted by node instead of by person. It changed before any order was taken."),
+                 ("1.2", "2026-12-24T22:12Z", "the Enterprise price is now public.")])
 
 
 def data_processing():
