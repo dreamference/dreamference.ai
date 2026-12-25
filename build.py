@@ -230,7 +230,8 @@ def build_pages_for_lang(lang_info, t):
             t["home.lede"],
             f'<div class="btns"><a class="btn" href="ragon/">{html.escape(t["home.btn_ragon"])}</a>'
             f'<a class="btn ghost" href="company/">{html.escape(t["home.btn_company"])}</a>'
-            f'<a class="btn ghost" href="{plans_url(code)}">{html.escape(t["nav.plans"])}</a></div>',
+            f'<a class="btn ghost" href="{plans_url(code)}">{html.escape(t["nav.plans"])}</a></div>'
+            f'<p class="prev"><a href="{rel(site_depth_1 - 1)}papers/ragon.pdf"{paper_btn_attrs}>{html.escape(t["research.btn_whitepaper"])}</a></p>',
         )
         + f'''<hr class="rule">
 <section><div class="wrap"><p class="eyebrow">{html.escape(t["home.latest_eyebrow"])}</p><h2>{html.escape(t["home.latest_h2"])}</h2>
@@ -281,7 +282,8 @@ def build_pages_for_lang(lang_info, t):
         current="research/",
         title=t["research.title"],
         desc=t["research.desc"],
-        body=hero(html.escape(t["research.eyebrow"]), html.escape(t["research.h1"]), html.escape(t["research.lede"]))
+        body=hero(html.escape(t["research.eyebrow"]), html.escape(t["research.h1"]), html.escape(t["research.lede"]),
+                   f'<p class="prev"><a href="{paper_href}"{paper_btn_attrs}>{html.escape(t["research.btn_whitepaper"])}</a></p>')
         + f'<section><div class="wrap"><h2>{html.escape(t["research.paper_h2"])}</h2><div class="split"><div><p class="eyebrow">{t["research.paper_eyebrow"]}</p>'
         + f'{paper_h3}<p>{html.escape(t["research.paper_by"])}</p>'
         + f'<div class="btns"><a class="btn" href="{paper_href}"{paper_btn_attrs}>{html.escape(t["research.paper_btn"])}</a></div>'

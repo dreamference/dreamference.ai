@@ -29,9 +29,9 @@ PAGE_FILES = [
 
 # SHA-256 digests of English <title> + <meta name="description"> + <main id="main">...</main> from commit 118fd91
 ENGLISH_MAIN_HASHES = {
-    "index.html": "0511de5c7fca4ff98419ad8be333d2716fde29a66e649d3e0da0e16bd786696d",
+    "index.html": "42877eec59637812a579217ba43e26b35c3308c570c121dc1c51a16e4c0f2e88",
     "ragon/index.html": "abac3ed2d643ee53305f7e5a7fa601463a14548fa9377676dabe2498875de683",
-    "research/index.html": "4c3d574af80dbff2afa88635fb6285a5b2db004e22368ce3a47494fa45706cf1",
+    "research/index.html": "090a8189036e4493917df3a9e3018a74333f4f2fa60eda42ccfc470592c77750",
     "company/index.html": "a49668839fbaeb5f0084cc3b0008421173ee213f4709cb3d88db250c7560ae98",
     "news/index.html": "1c291ef743574cecfcab164ccf4bc2c37418cc4ea3713b2fe73431734fc67072",
     "careers/index.html": "58f732a2f14885486e03f74bf12afa5148fcb16d5cf0b7223ad4d8bc0a9ebf87",
@@ -380,6 +380,17 @@ def test_light_is_the_default():
         t = f.read_text(encoding="utf-8")
         assert '<meta name="color-scheme" content="light">' in t and "data-theme=" not in t and 'aria-pressed="false"' in t, f
 
+
+def test_whitepaper_link_on_front_page_and_top_of_research():
+    for l in LANGUAGES:
+        code = l["code"]
+        base = DIST if code == "en" else DIST / code
+        label = html.escape(json.loads((ROOT / "i18n" / f"{code}.json").read_text(encoding="utf-8"))["research.btn_whitepaper"])
+        for page in (base / "index.html", base / "research" / "index.html"):
+            t = page.read_text(encoding="utf-8")
+            top = re.search(r'<section class="hero">.*?</section>', t, re.S).group(0)
+            href = re.search(r'<a href="([^"]*papers/ragon\.pdf)"[^>]*>' + re.escape(label) + "</a>", top).group(1)
+            assert (page.parent / href).resolve() == (DIST / "papers" / "ragon.pdf").resolve(), page
 
 def test_pending_translations_name_real_keys_and_languages():
     pending = json.loads((ROOT / "i18n" / "pending.json").read_text(encoding="utf-8"))
