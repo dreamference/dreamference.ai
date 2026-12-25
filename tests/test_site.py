@@ -31,7 +31,7 @@ PAGE_FILES = [
 ENGLISH_MAIN_HASHES = {
     "index.html": "42877eec59637812a579217ba43e26b35c3308c570c121dc1c51a16e4c0f2e88",
     "ragon/index.html": "abac3ed2d643ee53305f7e5a7fa601463a14548fa9377676dabe2498875de683",
-    "research/index.html": "090a8189036e4493917df3a9e3018a74333f4f2fa60eda42ccfc470592c77750",
+    "research/index.html": "bf796bb163f7dd5ed061991fa649c9de2aa3f42c241c420794aa2ccb7a5b2b82",
     "company/index.html": "a49668839fbaeb5f0084cc3b0008421173ee213f4709cb3d88db250c7560ae98",
     "news/index.html": "1c291ef743574cecfcab164ccf4bc2c37418cc4ea3713b2fe73431734fc67072",
     "careers/index.html": "58f732a2f14885486e03f74bf12afa5148fcb16d5cf0b7223ad4d8bc0a9ebf87",
@@ -189,6 +189,15 @@ def test_english_text_unchanged():
         digest = hashlib.sha256((title + "\n" + desc + "\n" + main).encode("utf-8")).hexdigest()
         assert digest == expected_sha, f"English text changed in {rel_file}"
         assert "legal-note" not in main
+
+
+def test_the_rbrb_data_link_points_to_the_data_repository():
+    pages = [p for p in DIST.rglob("research/index.html") if "docs/rbrb.json" in p.read_text(encoding="utf-8")]
+    assert len(pages) == len(LANGUAGES)
+    for page in pages:
+        text = page.read_text(encoding="utf-8")
+        assert 'href="https://github.com/dreamference/rbrb/blob/main/docs/rbrb.json"' in text
+        assert "dreamference/ragon/blob/main/docs/rbrb.json" not in text
 
 
 def test_i18n_keys_complete_and_translated():

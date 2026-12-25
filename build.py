@@ -295,7 +295,7 @@ def build_pages_for_lang(lang_info, t):
         + f'<p>{html.escape(t["research.abstract_p2"])}</p></div></div></div></section>'
         + f'<section><div class="wrap"><h2>{html.escape(t["research.rbrb_h2"])}</h2><p class="lede">{t["research.rbrb_lede"]}</p>'
         + rbrb_chart(t)
-        + f'<p><a href="{REPO}/blob/main/docs/rbrb.json">{html.escape(t["research.rbrb_json_link"])}</a></p></div></section>'
+        + f'<p><a href="https://github.com/dreamference/rbrb/blob/main/docs/rbrb.json">{html.escape(t["research.rbrb_json_link"])}</a></p></div></section>'
         + f'<section><div class="wrap"><h2>{html.escape(t["research.bench_h2"])}</h2><div class="grid">'
         + card(t, html.escape(t["research.bench_c1_title"]), html.escape(t["research.bench_c1_text"]), f"{RAGON}/docs/reference/benchmarks/", html.escape(t["research.bench_c1_meta"]))
         + card(t, html.escape(t["research.bench_c2_title"]), html.escape(t["research.bench_c2_text"]), f"{RAGON}/docs/reference/architecture/", html.escape(t["research.bench_c2_meta"]))
