@@ -24,7 +24,7 @@ def main_of(slug):
 @pytest.mark.parametrize("slug", PAGES)
 def test_each_paper_has_version_date_and_numbered_changes(slug):
     body = main_of(slug)
-    version = "1.8 &middot; 2026-12-25T11:58Z" if slug == "legal/support-terms" else "1.0 &middot; 2026-12-24T16:17Z"
+    version = "1.9 &middot; 2026-12-25T12:03Z" if slug == "legal/support-terms" else "1.0 &middot; 2026-12-24T16:17Z"
     assert f"Version {version}" in body
     numbers = [int(n) for n in re.findall(r"<h2>(\d+)\. ", body)]
     assert numbers == list(range(1, len(numbers) + 1))
@@ -129,5 +129,7 @@ def test_business_first_reply_is_within_four_business_hours():
     terms = main_of("legal/support-terms")
     assert "a first reply within four business hours" in terms
     assert "a first reply by email within four business hours at every level" in terms
+    assert "Enterprise: a first reply by email within one business hour for a serious problem" in terms
+    assert "Enterprise: as agreed in writing" not in terms
     assert "Business hours are 09:00 to 17:00 UTC on working days." in terms
     assert "one working day" not in terms

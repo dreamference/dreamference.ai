@@ -64,7 +64,7 @@ def support_terms():
                  "Support by email in business hours, a first reply within four business hours, security notices by email, and long-term support once it starts with the 1.0 release."
                  + (" A video call for serious problems." if SUPPORT["business_video_call"] else "")],
                 ["Enterprise", f"{ENTERPRISE_PRICE}. Larger clusters and your own terms, agreed in writing.",
-                 f"Faster replies, a named engineer, and help with roll-out and company sign-in, as agreed. Available from the {start} release. Talk to us: {MAIL}."],
+                 f"A first reply within one business hour when nobody can use the node, and within four business hours for other requests. A named engineer, and help with roll-out and company sign-in, as agreed. Available from the {start} release. Talk to us: {MAIL}."],
             ]) + ul(
                 "A node is a machine that serves the Ragon model for your installation, including a standby. Client computers and users are not counted.",
                 "The price does not include taxes.",
@@ -85,7 +85,7 @@ def support_terms():
             ]) + p("You propose the level. If we change it, we tell you why.")),
             ("First reply", ul(
                 "Business: a first reply by email within four business hours at every level. The time counts only business hours. It starts when your email arrives; for an email that arrives outside business hours, it starts when business hours next begin.",
-                "Enterprise: as agreed in writing.",
+                "Enterprise: a first reply by email within one business hour for a serious problem, when nobody can use the node, and within four business hours for other requests. The time counts in the same way as for Business.",
                 "A first reply is an answer from a person. It is not a fix.",
                 "We do not promise a time for a fix or a workaround.")),
             ("Video call for serious problems", ul(
@@ -116,7 +116,8 @@ def support_terms():
                  ("1.5", "2026-12-24T23:50Z", "the form of the price changed: Business is stated as a price a month, billed yearly. It changed before any order was taken."),
                  ("1.6", "2026-12-24T23:55Z", "the Business and Enterprise prices changed, and Enterprise is stated as a price a month, billed yearly. They changed before any order was taken."),
                  ("1.7", "2026-12-25T00:02Z", "Business and Enterprise include a video call for serious problems."),
-                 ("1.8", "2026-12-25T11:58Z", "Business: the first reply is now due within four business hours. This is faster than before, and it changed before any order was taken.")])
+                 ("1.8", "2026-12-25T11:58Z", "Business: the first reply is now due within four business hours. This is faster than before, and it changed before any order was taken."),
+                 ("1.9", "2026-12-25T12:03Z", "Enterprise: the first reply is now due within one business hour for serious problems and within four business hours for other requests. It was set before any order was taken.")])
 
 
 def data_processing():
