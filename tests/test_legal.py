@@ -24,7 +24,7 @@ def main_of(slug):
 @pytest.mark.parametrize("slug", PAGES)
 def test_each_paper_has_version_date_and_numbered_changes(slug):
     body = main_of(slug)
-    version = "1.7 &middot; 2026-12-25T00:02Z" if slug == "legal/support-terms" else "1.0 &middot; 2026-12-24T16:17Z"
+    version = "1.8 &middot; 2026-12-25T11:58Z" if slug == "legal/support-terms" else "1.0 &middot; 2026-12-24T16:17Z"
     assert f"Version {version}" in body
     numbers = [int(n) for n in re.findall(r"<h2>(\d+)\. ", body)]
     assert numbers == list(range(1, len(numbers) + 1))
@@ -123,3 +123,11 @@ def test_lifecycle_states_the_ruled_long_term_support_length():
     assert "a new line starts every 12 months" in text
     assert "both supported for 3 months" in text
     assert "not set its length" not in text
+
+
+def test_business_first_reply_is_within_four_business_hours():
+    terms = main_of("legal/support-terms")
+    assert "a first reply within four business hours" in terms
+    assert "a first reply by email within four business hours at every level" in terms
+    assert "Business hours are 09:00 to 17:00 UTC on working days." in terms
+    assert "one working day" not in terms

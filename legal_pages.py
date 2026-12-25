@@ -61,7 +61,7 @@ def support_terms():
             ("Plans", table(["Plan", "Price", "What you get"], [
                 ["Community", "Free", f'The <a href="{REPO}/issues">public issue tracker</a> for questions and bug reports. No reply time is promised.'],
                 ["Business", f"{PRICE}. {NODES}. Introductory price.",
-                 "Support by email in business hours, a first reply within one working day, security notices by email, and long-term support once it starts with the 1.0 release."
+                 "Support by email in business hours, a first reply within four business hours, security notices by email, and long-term support once it starts with the 1.0 release."
                  + (" A video call for serious problems." if SUPPORT["business_video_call"] else "")],
                 ["Enterprise", f"{ENTERPRISE_PRICE}. Larger clusters and your own terms, agreed in writing.",
                  f"Faster replies, a named engineer, and help with roll-out and company sign-in, as agreed. Available from the {start} release. Talk to us: {MAIL}."],
@@ -74,8 +74,8 @@ def support_terms():
                         "Your written order states the plan, the number of nodes and the start date. If the order and this page differ, the order applies.",
                         f"Business covers up to {SUPPORT['business_nodes_included']} nodes. For more than that, talk to us: Enterprise is for larger clusters, on terms agreed in writing.")),
             ("Hours and language", ul(
-                "Business hours are Monday to Friday, 09:00 to 17:00 UTC.",
-                "Public holidays of Portugal and of the United States are not working days.",
+                "Business hours are 09:00 to 17:00 UTC on working days.",
+                "Working days are Monday to Friday, without the public holidays of Portugal and of the United States.",
                 "We answer in English.")),
             ("Severity levels", table(["Level", "Meaning"], [
                 ["1", "The product is down, or data is being lost, for the whole site."],
@@ -84,7 +84,7 @@ def support_terms():
                 ["4", "A question or a request."],
             ]) + p("You propose the level. If we change it, we tell you why.")),
             ("First reply", ul(
-                "Business: a first reply within one working day at every level. One working day means eight business hours. Time starts when your email arrives in business hours, otherwise at the next start of business hours.",
+                "Business: a first reply by email within four business hours at every level. The time counts only business hours. It starts when your email arrives; for an email that arrives outside business hours, it starts when business hours next begin.",
                 "Enterprise: as agreed in writing.",
                 "A first reply is an answer from a person. It is not a fix.",
                 "We do not promise a time for a fix or a workaround.")),
@@ -115,7 +115,8 @@ def support_terms():
                  ("1.4", "2026-12-24T23:50Z", "the form of the price changed: one price a year, with a number of nodes for Business, instead of a price per node. It changed before any order was taken."),
                  ("1.5", "2026-12-24T23:50Z", "the form of the price changed: Business is stated as a price a month, billed yearly. It changed before any order was taken."),
                  ("1.6", "2026-12-24T23:55Z", "the Business and Enterprise prices changed, and Enterprise is stated as a price a month, billed yearly. They changed before any order was taken."),
-                 ("1.7", "2026-12-25T00:02Z", "Business and Enterprise include a video call for serious problems.")])
+                 ("1.7", "2026-12-25T00:02Z", "Business and Enterprise include a video call for serious problems."),
+                 ("1.8", "2026-12-25T11:58Z", "Business: the first reply is now due within four business hours. This is faster than before, and it changed before any order was taken.")])
 
 
 def data_processing():
