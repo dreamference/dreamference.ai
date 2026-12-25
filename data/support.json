@@ -5,6 +5,8 @@
   "business_usd_year": 60000,
   "business_billing": "yearly",
   "business_nodes_included": 40,
+  "business_video_call": true,
+  "serious_problem": "nobody can use the node: the model does not answer, or people cannot sign in",
   "enterprise_from_usd_month": 10000,
   "enterprise_from_usd_year": 120000,
   "term": "one year",

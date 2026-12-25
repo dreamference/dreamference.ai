@@ -24,7 +24,7 @@ def main_of(slug):
 @pytest.mark.parametrize("slug", PAGES)
 def test_each_paper_has_version_date_and_numbered_changes(slug):
     body = main_of(slug)
-    version = "1.6 &middot; 2026-12-24T23:55Z" if slug == "legal/support-terms" else "1.0 &middot; 2026-12-24T16:17Z"
+    version = "1.7 &middot; 2026-12-25T00:02Z" if slug == "legal/support-terms" else "1.0 &middot; 2026-12-24T16:17Z"
     assert f"Version {version}" in body
     numbers = [int(n) for n in re.findall(r"<h2>(\d+)\. ", body)]
     assert numbers == list(range(1, len(numbers) + 1))
@@ -91,6 +91,20 @@ def test_figures_equal_the_ragon_site():
     assert shown("enterprise_terms").startswith(
         f"Billed {SUPPORT['business_billing']} (from {SUPPORT['enterprise_from_usd_year']:,} USD a year). ")
     assert re.search(r'COMPANIES_EMAIL[^=]*= "([^"]+)"', builder).group(1) == SUPPORT["email"]
+
+
+def test_business_includes_a_video_call_for_serious_problems():
+    assert SUPPORT["business_video_call"] is True
+    text = main_of("legal/support-terms")
+    assert "A video call for serious problems." in text
+    assert f"A serious problem means that {SUPPORT['serious_problem']}." in text
+    assert "on the same or the next working day" in text
+    assert "Other problems are handled by email." in text
+    site = os.environ.get("RAGON_SITE_CHECKOUT")
+    if site:
+        band = json.loads((pathlib.Path(site) / "website" / "i18n" / "next" / "companies" / "en.json").read_text(encoding="utf-8"))
+        assert band["companies.business_video"] == "A video call for serious problems."
+        assert SUPPORT["serious_problem"] in band["companies.page_a_serious"].lower()
 
 
 def test_licence_table_covers_every_group():

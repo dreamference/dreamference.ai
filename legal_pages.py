@@ -61,7 +61,8 @@ def support_terms():
             ("Plans", table(["Plan", "Price", "What you get"], [
                 ["Community", "Free", f'The <a href="{REPO}/issues">public issue tracker</a> for questions and bug reports. No reply time is promised.'],
                 ["Business", f"{PRICE}. {NODES}. Introductory price.",
-                 "Support by email in business hours, a first reply within one working day, security notices by email, and long-term support once it starts with the 1.0 release."],
+                 "Support by email in business hours, a first reply within one working day, security notices by email, and long-term support once it starts with the 1.0 release."
+                 + (" A video call for serious problems." if SUPPORT["business_video_call"] else "")],
                 ["Enterprise", f"{ENTERPRISE_PRICE}. Larger clusters and your own terms, agreed in writing.",
                  f"Faster replies, a named engineer, and help with roll-out and company sign-in, as agreed. Available from the {start} release. Talk to us: {MAIL}."],
             ]) + ul(
@@ -87,6 +88,11 @@ def support_terms():
                 "Enterprise: as agreed in writing.",
                 "A first reply is an answer from a person. It is not a fix.",
                 "We do not promise a time for a fix or a workaround.")),
+            ("Video call for serious problems", ul(
+                f"A serious problem means that {SUPPORT['serious_problem']}.",
+                "For a serious problem we offer a video call with an engineer in business hours, on the same or the next working day.",
+                "Other problems are handled by email.",
+                "Business includes this. Enterprise includes it too.")),
             ("How to open a request", p(f"Send an email to {MAIL}. Put the severity level and a short description in the subject. Send later messages about the same problem as replies.")),
             ("What you must provide", ul(
                 "The name of your company and your order.",
@@ -108,7 +114,8 @@ def support_terms():
                  ("1.3", "2026-12-24T23:32Z", "the Business and Enterprise prices per node changed. They changed before any order was taken."),
                  ("1.4", "2026-12-24T23:50Z", "the form of the price changed: one price a year, with a number of nodes for Business, instead of a price per node. It changed before any order was taken."),
                  ("1.5", "2026-12-24T23:50Z", "the form of the price changed: Business is stated as a price a month, billed yearly. It changed before any order was taken."),
-                 ("1.6", "2026-12-24T23:55Z", "the Business and Enterprise prices changed, and Enterprise is stated as a price a month, billed yearly. They changed before any order was taken.")])
+                 ("1.6", "2026-12-24T23:55Z", "the Business and Enterprise prices changed, and Enterprise is stated as a price a month, billed yearly. They changed before any order was taken."),
+                 ("1.7", "2026-12-25T00:02Z", "Business and Enterprise include a video call for serious problems.")])
 
 
 def data_processing():
