@@ -24,7 +24,7 @@ def main_of(slug):
 @pytest.mark.parametrize("slug", PAGES)
 def test_each_paper_has_version_date_and_numbered_changes(slug):
     body = main_of(slug)
-    version = "1.9 &middot; 2026-12-25T12:03Z" if slug == "legal/support-terms" else "1.0 &middot; 2026-12-24T16:17Z"
+    version = "1.10 &middot; 2026-12-25T13:51Z" if slug == "legal/support-terms" else "1.0 &middot; 2026-12-24T16:17Z"
     assert f"Version {version}" in body
     numbers = [int(n) for n in re.findall(r"<h2>(\d+)\. ", body)]
     assert numbers == list(range(1, len(numbers) + 1))
@@ -133,3 +133,11 @@ def test_business_first_reply_is_within_four_business_hours():
     assert "Enterprise: as agreed in writing" not in terms
     assert "Business hours are 09:00 to 17:00 UTC on working days." in terms
     assert "one working day" not in terms
+
+
+def test_every_paid_plan_is_ordered_on_a_signed_order_form():
+    terms = main_of("legal/support-terms")
+    assert "Every paid plan is ordered on a signed order form (a signed support agreement)." in terms
+    assert "renews for one year at the then-published price unless either side writes to the other at least 60 days before the end" in terms
+    assert "We send one invoice a year, in advance. It is payable within 30 days by bank transfer in USD." in terms
+    assert "written order states" not in terms

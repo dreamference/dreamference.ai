@@ -71,7 +71,10 @@ def support_terms():
                 "Introductory means that the price for a later term may differ. It does not change during a term you have ordered.",
             )),
             ("Term", ul(f"A term is {SUPPORT['term']}.",
-                        "Your written order states the plan, the number of nodes and the start date. If the order and this page differ, the order applies.",
+                        "Every paid plan is ordered on a signed order form (a signed support agreement).",
+                        "The signed order states the plan, the number of nodes and the start date. If the order and this page differ, the order applies.",
+                        "The order renews for one year at the then-published price unless either side writes to the other at least 60 days before the end of the term.",
+                        "We send one invoice a year, in advance. It is payable within 30 days by bank transfer in USD.",
                         f"Business covers up to {SUPPORT['business_nodes_included']} nodes. For more than that, talk to us: Enterprise is for larger clusters, on terms agreed in writing.")),
             ("Hours and language", ul(
                 "Business hours are 09:00 to 17:00 UTC on working days.",
@@ -117,7 +120,8 @@ def support_terms():
                  ("1.6", "2026-12-24T23:55Z", "the Business and Enterprise prices changed, and Enterprise is stated as a price a month, billed yearly. They changed before any order was taken."),
                  ("1.7", "2026-12-25T00:02Z", "Business and Enterprise include a video call for serious problems."),
                  ("1.8", "2026-12-25T11:58Z", "Business: the first reply is now due within four business hours. This is faster than before, and it changed before any order was taken."),
-                 ("1.9", "2026-12-25T12:03Z", "Enterprise: the first reply is now due within one business hour for serious problems and within four business hours for other requests. It was set before any order was taken.")])
+                 ("1.9", "2026-12-25T12:03Z", "Enterprise: the first reply is now due within one business hour for serious problems and within four business hours for other requests. It was set before any order was taken."),
+                 ("1.10", "2026-12-25T13:51Z", "every paid plan is ordered on a signed order form; the order renews yearly unless either side writes 60 days before the end; one invoice a year in advance, payable within 30 days. It was set before any order was taken.")])
 
 
 def data_processing():
