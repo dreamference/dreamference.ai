@@ -399,7 +399,7 @@ def test_page_weight_budget():
 
 def test_papers_are_the_checked_files_and_anonymous():
     papers = {
-        "ragon.pdf": "dde1ba20a65149134d76146ca543df4617782bc580f777cf6324b13227ae7cc3",
+        "ragon.pdf": "547a2d0dcc5e599cd0527601eb21c009d534d97255be2ef82440a35327bd84ba",
         "ragon-journal.pdf": "a674b10631c4b91e518f8a3a3cddd3e218649a4453d75e3d30b96127c13c084e",
         "ragon-2026-12-24.pdf": "6d026dce9045dabb50f1d375bf2beaa5ac664ccd8e339b64518def421653d789",
         "ragon-2026-12-23.pdf": "7957bff0c902b0f523ce9cee27c3b052dc5f62719d6a742a17e82e44733cbb23",
