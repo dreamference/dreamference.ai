@@ -13,6 +13,23 @@ LANGUAGES = json.loads((ROOT / "i18n" / "languages.json").read_text(encoding="ut
 LANG_BY_CODE = {l["code"]: l for l in LANGUAGES}
 EN_I18N = json.loads((ROOT / "i18n" / "en.json").read_text(encoding="utf-8"))
 FORBID = ["anthr" + "opic", "cla" + "ude"]
+# The one sentence that may name the two companies: the goal sentence in the English abstract of the research page, once.
+GOAL = "Match Anthr" + "opic and Open" + "AI on hardware you own."
+GOAL_PAGE = "research/index.html"
+GOAL_SOURCE = "i18n/en.json"
+
+
+def forbidden_hits(text, where):
+    """Forbidden words left in text after the goal sentence is allowed where it is allowed (and only once there)."""
+    low = text.lower()
+    n = text.count(GOAL)
+    if where in (GOAL_PAGE, GOAL_SOURCE):
+        if n > 1:
+            return ["goal sentence twice"]
+        low = text.replace(GOAL, "").lower()
+    elif n:
+        return ["goal sentence outside the research page"]
+    return [w for w in FORBID if w in low]
 
 EXPECTED_LANG_CODES = ["en", "zh", "hi", "es", "ar", "fr", "bn", "pt", "id", "ur", "ru", "de", "ja", "pcm", "mr", "vi", "te", "sw", "ha", "tr"]
 PAGE_FILES = [
@@ -31,7 +48,7 @@ PAGE_FILES = [
 ENGLISH_MAIN_HASHES = {
     "index.html": "42877eec59637812a579217ba43e26b35c3308c570c121dc1c51a16e4c0f2e88",
     "ragon/index.html": "abac3ed2d643ee53305f7e5a7fa601463a14548fa9377676dabe2498875de683",
-    "research/index.html": "2703963a98f77a2759aad6c34ae1d23beb59a31a26b93eb18e5fd949e5511733",
+    "research/index.html": "7635651fadd00d174af15fedd411d4510fc51ccfc8373c55f411398196cef1e4",
     "company/index.html": "a49668839fbaeb5f0084cc3b0008421173ee213f4709cb3d88db250c7560ae98",
     "news/index.html": "1c291ef743574cecfcab164ccf4bc2c37418cc4ea3713b2fe73431734fc67072",
     "careers/index.html": "58f732a2f14885486e03f74bf12afa5148fcb16d5cf0b7223ad4d8bc0a9ebf87",
@@ -360,13 +377,23 @@ def test_no_reference_name():
             and f.name != "test_site.py"
             and "dist" not in f.parts
         ):
-            t = f.read_text(errors="ignore").lower()
-            for w in FORBID:
-                assert w not in t, (f, w)
+            rel = f.relative_to(ROOT).as_posix()
+            assert not forbidden_hits(f.read_text(errors="ignore"), rel), f
     for f in PAGES:
-        low = f.read_text(encoding="utf-8").lower()
-        for w in FORBID:
-            assert w not in low, f
+        rel = f.relative_to(DIST).as_posix()
+        assert not forbidden_hits(f.read_text(encoding="utf-8"), rel), f
+    assert (DIST / GOAL_PAGE).read_text(encoding="utf-8").count(html.escape(GOAL)) == 1
+
+
+def test_goal_sentence_exception_is_exactly_one_sentence_on_one_page():
+    page = "<p>We present Ragon. " + GOAL + " It runs here.</p>"
+    assert forbidden_hits(page, GOAL_PAGE) == []
+    assert forbidden_hits(page + " " + GOAL, GOAL_PAGE) == ["goal sentence twice"]
+    assert forbidden_hits(page, "company/index.html") == ["goal sentence outside the research page"]
+    assert forbidden_hits(page, "i18n/de.json") == ["goal sentence outside the research page"]
+    for name in ("Anthr" + "opic", "Cla" + "ude", "anthr" + "opic"):
+        assert forbidden_hits(page + " We beat " + name + " here.", GOAL_PAGE) == [name.lower() if name != "Cla" + "ude" else "cla" + "ude"]
+    assert forbidden_hits("A near copy: Match Anthr" + "opic on hardware you own.", GOAL_PAGE) == ["anthr" + "opic"]
 
 
 def test_no_placeholder_markers():
