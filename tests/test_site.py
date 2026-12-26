@@ -48,7 +48,7 @@ PAGE_FILES = [
 ENGLISH_MAIN_HASHES = {
     "index.html": "42877eec59637812a579217ba43e26b35c3308c570c121dc1c51a16e4c0f2e88",
     "ragon/index.html": "a22a5e390a54fe3b684f0cbd6942922beead2c9a0ffd5d2f21e7f733445e8426",
-    "research/index.html": "7635651fadd00d174af15fedd411d4510fc51ccfc8373c55f411398196cef1e4",
+    "research/index.html": "47eea302e95551ec5e27a544e9cdf6da6d6a65416ca173dfa718b2a964a1304f",
     "company/index.html": "a49668839fbaeb5f0084cc3b0008421173ee213f4709cb3d88db250c7560ae98",
     "news/index.html": "1c291ef743574cecfcab164ccf4bc2c37418cc4ea3713b2fe73431734fc67072",
     "careers/index.html": "58f732a2f14885486e03f74bf12afa5148fcb16d5cf0b7223ad4d8bc0a9ebf87",
@@ -468,7 +468,7 @@ def test_page_weight_budget():
 
 def test_papers_are_the_checked_files_and_anonymous():
     papers = {
-        "ragon.pdf": "69bcf4335b8a1c1b29cb8588a2d2c777deeb88085835598a45cd5cdd6a2c5394",
+        "ragon.pdf": "324bb13e3ef44e2cf200906e6dd6beca1960749364871033c84e857b4c8f1c28",
         "ragon-journal.pdf": "a674b10631c4b91e518f8a3a3cddd3e218649a4453d75e3d30b96127c13c084e",
         "ragon-2026-12-24.pdf": "6d026dce9045dabb50f1d375bf2beaa5ac664ccd8e339b64518def421653d789",
         "ragon-2026-12-23.pdf": "7957bff0c902b0f523ce9cee27c3b052dc5f62719d6a742a17e82e44733cbb23",
