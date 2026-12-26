@@ -94,7 +94,7 @@ def link(href, lang_depth):
 
 # English only (like /legal/): planned, never written as done.
 ROADMAP_COMPLIANCE = (
-    "Planned, not yet released: features that help you meet the EU AI Act, ISO/IEC 42001 and the NIST AI Risk Management "
+    "Not yet released: features that help you meet the EU AI Act, ISO/IEC 42001 and the NIST AI Risk Management "
     "Framework. An activity record, a model inventory and a compliance pack are planned for 0.9.14; data rules, a use-case "
     "register and further features are planned for 0.9.15 to 0.9.16."
 )
@@ -281,7 +281,7 @@ def build_pages_for_lang(lang_info, t):
         + card(t, html.escape(t["product.c3_title"]), html.escape(t["product.c3_text"]), f"{RAGON}/docs/reference/privacy/")
         + card(t, html.escape(t["product.c4_title"]), html.escape(t["product.c4_text"]), f"{RAGON}/docs/")
         + "</div></div></section>"
-        + (f'<section><div class="wrap"><h2>Planned</h2><p>{html.escape(ROADMAP_COMPLIANCE)}</p></div></section>' if code == "en" else ""),
+        + (f'<section><div class="wrap"><h2>Compliance, planned</h2><p>{html.escape(ROADMAP_COMPLIANCE)}</p></div></section>' if code == "en" else ""),
     )
 
     # ---- Research

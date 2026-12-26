@@ -47,7 +47,7 @@ PAGE_FILES = [
 # SHA-256 digests of English <title> + <meta name="description"> + <main id="main">...</main> from commit 118fd91
 ENGLISH_MAIN_HASHES = {
     "index.html": "42877eec59637812a579217ba43e26b35c3308c570c121dc1c51a16e4c0f2e88",
-    "ragon/index.html": "a19e8f50519da6a4a6c16819122614a5cf7d889ad06c70bb9e8f5173a23d6f38",
+    "ragon/index.html": "a22a5e390a54fe3b684f0cbd6942922beead2c9a0ffd5d2f21e7f733445e8426",
     "research/index.html": "7635651fadd00d174af15fedd411d4510fc51ccfc8373c55f411398196cef1e4",
     "company/index.html": "a49668839fbaeb5f0084cc3b0008421173ee213f4709cb3d88db250c7560ae98",
     "news/index.html": "1c291ef743574cecfcab164ccf4bc2c37418cc4ea3713b2fe73431734fc67072",
@@ -397,7 +397,7 @@ def test_goal_sentence_exception_is_exactly_one_sentence_on_one_page():
 
 
 ROADMAP_LINE = (
-    "Planned, not yet released: features that help you meet the EU AI Act, ISO/IEC 42001 and the NIST AI Risk Management "
+    "Not yet released: features that help you meet the EU AI Act, ISO/IEC 42001 and the NIST AI Risk Management "
     "Framework. An activity record, a model inventory and a compliance pack are planned for 0.9.14; data rules, a use-case "
     "register and further features are planned for 0.9.15 to 0.9.16."
 )
@@ -407,7 +407,8 @@ def test_compliance_roadmap_line_is_on_the_product_page_once_marked_planned():
     page = (DIST / "ragon/index.html").read_text(encoding="utf-8")
     assert page.count(html.escape(ROADMAP_LINE)) == 1
     line = ROADMAP_LINE.lower()
-    assert line.startswith("planned")
+    assert line.startswith("not yet released") and "planned for" in line
+    assert page.count("<h2>Compliance, planned</h2>") == 1
     for word in ("compliant", "certified", "certification", "certifies"):
         assert word not in line
     # nothing outside the line says the site is compliant or certified
