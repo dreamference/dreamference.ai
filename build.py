@@ -92,6 +92,14 @@ def link(href, lang_depth):
     return href if href.startswith(("http", "mailto:", "/")) else rel(lang_depth) + href
 
 
+# English only (like /legal/): planned, never written as done.
+ROADMAP_COMPLIANCE = (
+    "Planned, not yet released: features that help you meet the EU AI Act, ISO/IEC 42001 and the NIST AI Risk Management "
+    "Framework. An activity record, a model inventory and a compliance pack are planned for 0.9.14; data rules, a use-case "
+    "register and further features are planned for 0.9.15 to 0.9.16."
+)
+
+
 def card(t, title, text, href, meta=""):
     m = f'<span class="meta">{meta}</span>' if meta else ""
     aria = t["ui.read_more_aria"].format(title=title)
@@ -272,7 +280,8 @@ def build_pages_for_lang(lang_info, t):
         + card(t, html.escape(t["product.c2_title"]), html.escape(t["product.c2_text"]), REPO)
         + card(t, html.escape(t["product.c3_title"]), html.escape(t["product.c3_text"]), f"{RAGON}/docs/reference/privacy/")
         + card(t, html.escape(t["product.c4_title"]), html.escape(t["product.c4_text"]), f"{RAGON}/docs/")
-        + "</div></div></section>",
+        + "</div></div></section>"
+        + (f'<section><div class="wrap"><h2>Planned</h2><p>{html.escape(ROADMAP_COMPLIANCE)}</p></div></section>' if code == "en" else ""),
     )
 
     # ---- Research
